@@ -26,8 +26,10 @@ import { withBase } from '../lib/url';
     const liste = donnees as Journee[];
     const { enCours, aVenir } = proches(liste, dateLocaleIso(new Date()), 1);
     const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    // La date passe à la ligne sous le nom de la journée (saut de ligne demandé par Sofian,
+    // 07/12/2026) ; le jour et son nom restent dans le même paragraphe pour le lecteur d'écran.
     const ligne = (x: (typeof enCours)[number]) =>
-      `<strong>${esc(x.j.n)}</strong> (<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>)`;
+      `<strong>${esc(x.j.n)}</strong><br />(<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>)`;
     // La description de la journée est dépliée sous sa ligne (pas de repli à ouvrir).
     const texte = (x: (typeof enCours)[number]) =>
       x.j.desc ? `<p class="journee-desc">${esc(x.j.desc)}</p>` : '';
