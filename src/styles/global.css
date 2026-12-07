@@ -752,6 +752,17 @@ dialog:not([open]) {
   margin: 1rem 0 0;
 }
 
+/* Encadrés de l'accueil : même boîte pour le bloc partenaire et l'encadré « journée du
+   jour » (la page calendrier a déjà ces valeurs sur son encadré « en ce moment »). La
+   bordure prend la couleur du texte (currentColor) pour suivre le thème, les palettes et
+   le contraste forcé ; 2 px pour rester bien visible aux personnes malvoyantes. */
+.encadre {
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin: 0;
+}
+
 /* Blocs carnet et pauses de l'accueil : filet orange en bas, trait vertical alterné
    (carnet à droite, pauses à gauche) pour rappeler le bloc « dernière émission ».
    Le trait vertical est un pseudo-élément pour pouvoir s'allonger à l'affichage. */

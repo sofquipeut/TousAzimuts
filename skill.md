@@ -591,7 +591,10 @@ Page `/calendrier-journees-mondiales/` (lien dans la navigation).
   sinon).
 
 **État actuel** : le calendrier est public (lien dans la navigation, indexé,
-présent dans le sitemap) et l'encadré « journée du jour » s'affiche sur
-l'accueil (`AFFICHER_JOURNEE_DU_JOUR = true` dans `src/pages/index.astro`).
+présent dans le sitemap) et l'encadré « journée du jour » s'affiche en bas de
+la page d'accueil, après le bloc « Sujets abordés »
+(`AFFICHER_JOURNEE_DU_JOUR = true` dans `src/pages/index.astro`). Il partage la
+classe `.encadre` de `src/styles/global.css` avec le bloc partenaire de
+l'accueil (bordure 2 px `currentColor`, coins 6 px).
 À faire chaque année : saisir les dates des semaines mobiles (règle `annees`),
 notamment la Semaine européenne pour l'emploi des personnes handicapées.

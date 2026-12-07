@@ -55,8 +55,6 @@ const structuredData = {
 
   <hr />
 
-  {AFFICHER_JOURNEE_DU_JOUR && <JourneeDuJour />}
-
   {derniere && (
     <section class="derniere-emission" aria-labelledby="titre-derniere-emission">
       <h2 id="titre-derniere-emission" class="titre-orange">Dernière émission</h2>
@@ -98,7 +96,7 @@ const structuredData = {
     et disponible en <a href={withBase('/podcast/')}>podcast</a>.
   </p>
 
-  <p class="accueil-partenaire">
+  <p class="encadre accueil-partenaire">
     Réalisée en partenariat avec l'AVH :<br />
     <a href="https://www.avh.asso.fr/" target="_blank" rel="noopener">Association Valentin Haüy</a>
   </p>
@@ -182,6 +180,8 @@ const structuredData = {
 
   <hr />
 
+  {AFFICHER_JOURNEE_DU_JOUR && <JourneeDuJour />}
+
   <style>
     .accueil-titre {
       text-align: center;
@@ -217,10 +217,6 @@ const structuredData = {
     }
     .accueil-partenaire {
       font-size: 1.2rem;
-      border: 1px solid var(--color-border);
-      border-radius: 8px;
-      padding: 0.9rem 1.1rem;
-      margin: 0;
     }
   </style>
 </Base>
