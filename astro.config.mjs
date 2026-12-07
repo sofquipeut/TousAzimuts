@@ -9,12 +9,10 @@ import { rehypeExternalLinks } from './src/lib/rehype-external-links.mjs';
 export default defineConfig({
   site: 'https://tazfm.fr',
   base: '/',
-  // Calendrier des journées masqué du plan du site tant qu'il n'est pas validé.
   // Page « Coordonnées à retrouver » : page de travail interne, masquée du plan du site.
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('calendrier-journees-mondiales') && !page.includes('carnet-a-completer'),
+      filter: (page) => !page.includes('carnet-a-completer'),
     }),
   ],
   markdown: {

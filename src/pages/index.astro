@@ -8,7 +8,7 @@ import JourneeDuJour from '../components/JourneeDuJour.astro';
 import youtubeVideos from '../data/youtube-videos.json';
 
 // Encadré « journée du jour » : passer à true pour l'afficher sur l'accueil.
-const AFFICHER_JOURNEE_DU_JOUR = false;
+const AFFICHER_JOURNEE_DU_JOUR = true;
 
 const saisons = (await getCollection('saisons')).sort((a, b) => a.data.number - b.data.number);
 
@@ -54,6 +54,8 @@ const structuredData = {
   <h1 class="accueil-titre">L'émission radio qui éclaire le handicap <span class="ligne-titre">sous tous ses angles</span></h1>
 
   <hr />
+
+  {AFFICHER_JOURNEE_DU_JOUR && <JourneeDuJour />}
 
   {derniere && (
     <section class="derniere-emission" aria-labelledby="titre-derniere-emission">
