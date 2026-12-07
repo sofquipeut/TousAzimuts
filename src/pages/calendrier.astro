@@ -68,17 +68,17 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       </p>
       <p class="journees-filtres">
         <span class="journees-etiquette">
-          <label for="cal-niveau">Niveau</label>
-          <select id="cal-niveau">
-            <option value="">Tous les niveaux</option>
-            {niveaux.map((n) => <option value={n}>{cap(n)}</option>)}
-          </select>
-        </span>
-        <span class="journees-etiquette">
           <label for="cal-type">Journée ou semaine</label>
           <select id="cal-type">
             <option value="">Journées et semaines</option>
             {types.map((t) => <option value={t}>{cap(t)}s</option>)}
+          </select>
+        </span>
+        <span class="journees-etiquette">
+          <label for="cal-niveau">Niveau</label>
+          <select id="cal-niveau">
+            <option value="">Tous les niveaux</option>
+            {niveaux.map((n) => <option value={n}>{cap(n)}</option>)}
           </select>
         </span>
         <button type="button" id="cal-raz">Tout afficher</button>
