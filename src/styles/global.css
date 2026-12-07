@@ -840,7 +840,7 @@ main > .direct-radio,
 
 .cal-liste > .journee,
 .journees-proches ul > li {
-  padding-bottom: 1rem;
+  padding: 1em 0 1rem;
 }
 
 .blocs > .bloc-texte {
