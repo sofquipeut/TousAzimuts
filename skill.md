@@ -584,6 +584,15 @@ Page `/calendrier-journees-mondiales/` (lien dans la navigation).
   inventeur, d'un médecin, d'une fondation), la dire — c'est ce qui rend le
   texte utile ; n'avancer aucun fait non vérifié (année de création,
   organisme, prévalence).
+- **Les `desc` s'affichent dépliées, jamais dans un repli à ouvrir**, aux trois
+  endroits qui listent des journées : les fiches du calendrier, l'encadré « En
+  ce moment et à venir » de la même page et le bloc « Journées et semaines à
+  retenir » de l'accueil. Le rendu des deux premiers vient de
+  `src/lib/journees.ts` (`ficheHtml`, `procheItem`), celui de l'accueil du
+  script de `src/components/JourneeDuJour.astro` : une modification d'affichage
+  se fait aux deux endroits. La classe `.journee-desc` vit dans
+  `global.css` ; le texte entre aussi dans `data-recherche`, donc la recherche
+  du calendrier trouve une journée par un mot de sa description.
 - **Règles de date** (`r`) : `fixe` (mois, jour), `dernier-jour` (du mois),
   `nieme` (n-ième jour de la semaine d'un mois, `w` : 0 dimanche à 6 samedi) et
   `annees` (dates saisies année par année, pour les semaines mobiles : à
