@@ -13,6 +13,7 @@ export type Regle =
 
 export interface Journee {
   n: string;
+  desc?: string;
   nv: string;
   ty: string;
   th: string;

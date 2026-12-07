@@ -574,10 +574,16 @@ regarder le dernier run et son `conclusion` (`success`/`failure`).
 Page `/calendrier-journees-mondiales/` (lien dans la navigation).
 
 - **Données** : `src/data/journees.json`, une entrée par journée ou semaine
-  (`n` nom, `nv` niveau : national / européen / international / mondial,
-  `ty` journée ou semaine, `th` thème, `r` règle de date, `src` lien source
-  optionnel, `tag` slug d'un tag existant, `e` numéros d'émissions où le sujet
-  est évoqué).
+  (`n` nom, `desc` texte d'explication de deux à trois phrases, `nv` niveau :
+  national / européen / international / mondial, `ty` journée ou semaine,
+  `th` thème, `r` règle de date, `src` lien source optionnel, `tag` slug d'un
+  tag existant, `e` numéros d'émissions où le sujet est évoqué).
+- **Rédaction des `desc`** (demandées par Sofian le 07/12/2026, pour être
+  affichées sous chaque date) : expliquer de quoi il s'agit, en deux ou trois
+  phrases, sans jargon ; quand la date a une raison d'être (anniversaire d'un
+  inventeur, d'un médecin, d'une fondation), la dire — c'est ce qui rend le
+  texte utile ; n'avancer aucun fait non vérifié (année de création,
+  organisme, prévalence).
 - **Règles de date** (`r`) : `fixe` (mois, jour), `dernier-jour` (du mois),
   `nieme` (n-ième jour de la semaine d'un mois, `w` : 0 dimanche à 6 samedi) et
   `annees` (dates saisies année par année, pour les semaines mobiles : à
