@@ -129,11 +129,13 @@ function ficheHtml(j: Journee, o: Occurrence | null, annee: number, ctx: Context
   const date = o
     ? `<p class="journee-date"><time datetime="${o.debut}">${esc(libelleDate(o))}</time></p>`
     : `<p class="journee-date">Dates ${annee} à confirmer.</p>`;
-  const recherche = aplatir([j.n, j.th, j.nv, j.ty].join(' '));
+  const recherche = aplatir([j.n, j.desc || '', j.th, j.nv, j.ty].join(' '));
+  const desc = j.desc ? `<p class="journee-desc">${esc(j.desc)}</p>` : '';
   return (
     `<li class="journee" data-recherche="${esc(recherche)}" data-niveau="${esc(j.nv)}" data-type="${esc(j.ty)}">` +
     `<p class="journee-nom"><strong>${esc(j.n)}</strong></p>` +
     date +
+    desc +
     `<p class="journee-meta">${esc(j.nv.charAt(0).toUpperCase() + j.nv.slice(1))} — ${esc(j.ty)} — ${esc(j.th)}</p>` +
     liensHtml(j, ctx) +
     `</li>`
@@ -192,6 +194,7 @@ function procheItem(x: { j: Journee; o: Occurrence }): string {
     `<li><strong>${esc(x.j.n)}</strong> — ` +
     `<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>` +
     (x.j.src ? ` — <a href="${esc(x.j.src)}" target="_blank" rel="noopener">Source<span class="sr-only"> : ${esc(x.j.n)}</span></a>` : '') +
+    (x.j.desc ? `<p class="journee-desc">${esc(x.j.desc)}</p>` : '') +
     `</li>`
   );
 }

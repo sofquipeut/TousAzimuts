@@ -799,6 +799,12 @@ dialog:not([open]) {
   right: 0;
 }
 
+/* Texte d'explication d'une journée, déplié sous son nom : fiches du calendrier, encadré
+   « En ce moment » de la même page et bloc « Journées et semaines à retenir » de l'accueil. */
+.journee-desc {
+  margin: 0.4em 0 0.8em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bloc-carnet::after,
   .bloc-pauses::after,

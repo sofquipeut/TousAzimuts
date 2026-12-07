@@ -28,9 +28,12 @@ import { withBase } from '../lib/url';
     const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const ligne = (x: (typeof enCours)[number]) =>
       `<strong>${esc(x.j.n)}</strong> (<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>)`;
+    // La description de la journée est dépliée sous sa ligne (pas de repli à ouvrir).
+    const texte = (x: (typeof enCours)[number]) =>
+      x.j.desc ? `<p class="journee-desc">${esc(x.j.desc)}</p>` : '';
     let html = '';
-    for (const x of enCours) html += `<p>${x.j.ty === 'semaine' ? 'En ce moment' : "Aujourd'hui"} : ${ligne(x)}.</p>`;
-    if (aVenir[0]) html += `<p>Prochaine date : ${ligne(aVenir[0])}.</p>`;
+    for (const x of enCours) html += `<p>${x.j.ty === 'semaine' ? 'En ce moment' : "Aujourd'hui"} : ${ligne(x)}.</p>` + texte(x);
+    if (aVenir[0]) html += `<p>Prochaine date : ${ligne(aVenir[0])}.</p>` + texte(aVenir[0]);
     if (html) {
       contenu.innerHTML = html;
       contenu.hidden = false;
