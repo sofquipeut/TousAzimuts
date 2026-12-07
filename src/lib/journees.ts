@@ -184,8 +184,7 @@ export function proches(liste: Journee[], aujourdhui: string, combien = 3) {
 
 function procheItem(x: { j: Journee; o: Occurrence }): string {
   return (
-    `<li><strong>${esc(x.j.n)}</strong> — ` +
-    `<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>` +
+    `<li><strong>${esc(x.j.n)}</strong><br /><time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>` +
     (x.j.desc ? `<p class="journee-desc">${esc(x.j.desc)}</p>` : '') +
     `</li>`
   );
