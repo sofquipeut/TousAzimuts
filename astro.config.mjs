@@ -12,7 +12,7 @@ export default defineConfig({
   // Page « Coordonnées à retrouver » : page de travail interne, masquée du plan du site.
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('carnet-a-completer'),
+      filter: (page) => !page.includes('carnet-a-completer') && !page.includes('calendrier-journees-mondiales'),
     }),
   ],
   markdown: {
