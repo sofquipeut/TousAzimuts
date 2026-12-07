@@ -588,7 +588,11 @@ Page `/calendrier-journees-mondiales/` (lien dans la navigation).
   ligne « Prochaine date »). Ouvrir sur le sujet (« Le braille est… »,
   « Cette journée, portée par… ») et, pour la raison d'être de la date,
   écrire « cette date » plutôt que de répéter « le 4 janvier » (remarque de
-  Sofian, 07/12/2026 : « c'est un peu redondant »).
+  Sofian, 07/12/2026 : « c'est un peu redondant »). Quand la date est celle
+  d'une naissance, la formule voulue est **« cette date marque l'année de
+  naissance : AAAA »** — et non « anniversaire de naissance », que Sofian a fait
+  remplacer ; l'année, elle, reste (1809 pour Louis Braille, 1891 pour
+  Frederick Banting).
 - **Les `desc` s'affichent dépliées, jamais dans un repli à ouvrir**, aux trois
   endroits qui listent des journées : les fiches du calendrier, l'encadré « En
   ce moment et à venir » de la même page et le bloc « Journées et semaines à
