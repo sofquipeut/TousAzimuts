@@ -576,7 +576,9 @@ Page `/calendrier/` (lien « Calendrier » dans la navigation ; l'ancienne adres
 site). Le titre de la page et le libellé du menu sont simplement « Calendrier »
 (demande de Sofian, 07/12/2026, au nom de Carinne). Les fiches portent le motif
 des blocs de contenu (filet orange en bas, trait vertical alterné), comme le
-carnet d'adresses et les pauses musicales.
+carnet d'adresses et les pauses musicales — y compris les journées listées dans
+l'encadré « En ce moment et à venir », qui a perdu son cadre pour cela (demande
+de Carinne, 07/12/2026).
 
 - **Données** : `src/data/journees.json`, une entrée par journée ou semaine
   (`n` nom, `desc` texte d'explication de deux à trois phrases, `nv` niveau :

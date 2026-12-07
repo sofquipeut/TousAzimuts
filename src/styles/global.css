@@ -826,17 +826,20 @@ dialog:not([open]) {
 /* Motif des blocs de contenu, commun à tout le site : filet orange en bas, et trait vertical
    orange qui alterne, à gauche pour l'un et à droite pour le suivant. Il vient des listes
    d'émissions et des blocs de l'accueil, et s'applique aussi aux remerciements, au carnet
-   d'adresses, aux pauses musicales, aux radios du direct et aux fiches du calendrier. */
+   d'adresses, aux pauses musicales, aux radios du direct, aux fiches du calendrier et aux
+   journées listées dans son encadré « En ce moment et à venir ». */
 .rm-groupe > .rm-personne,
 .carnet-liste > .carnet-fiche,
 .pm-liste > .pm-emission,
 main > .direct-radio,
 .blocs > .bloc-texte,
-.cal-liste > .journee {
+.cal-liste > .journee,
+.journees-proches ul > li {
   border-bottom: 4px solid var(--color-accent);
 }
 
-.cal-liste > .journee {
+.cal-liste > .journee,
+.journees-proches ul > li {
   padding-bottom: 1rem;
 }
 
@@ -853,7 +856,8 @@ main > .direct-radio,
 .pm-liste > .pm-emission:nth-child(odd),
 main > .direct-radio:nth-child(odd),
 .blocs > .bloc-texte:nth-child(odd),
-.cal-liste > .journee:nth-child(odd) {
+.cal-liste > .journee:nth-child(odd),
+.journees-proches ul > li:nth-child(odd) {
   border-left: 8px solid var(--color-accent);
   padding-left: 1.1rem;
 }
@@ -863,7 +867,8 @@ main > .direct-radio:nth-child(odd),
 .pm-liste > .pm-emission:nth-child(even),
 main > .direct-radio:nth-child(even),
 .blocs > .bloc-texte:nth-child(even),
-.cal-liste > .journee:nth-child(even) {
+.cal-liste > .journee:nth-child(even),
+.journees-proches ul > li:nth-child(even) {
   border-right: 8px solid var(--color-accent);
   padding-right: 1.1rem;
 }
