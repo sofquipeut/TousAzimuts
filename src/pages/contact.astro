@@ -16,7 +16,7 @@ import Base from '../layouts/Base.astro';
   <hr />
 
   <form id="formulaire-contact" class="contact-form" action="https://formspree.io/f/xyegdwyr" method="POST">
-    <input type="hidden" name="_subject" value="Nouveau message via tazfm.fr" />
+    <input type="hidden" name="subject" value="Nouveau message via tazfm.fr — {{ objet }}" />
     <input type="hidden" name="_next" value="https://tazfm.fr/merci/" />
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
 
@@ -47,7 +47,7 @@ import Base from '../layouts/Base.astro';
 
     <div class="field">
       <label for="objet">Objet de votre message *</label>
-      <select id="objet" name="Objet" required>
+      <select id="objet" name="objet" required>
         <option value="">— Choisissez —</option>
         <option value="Proposer un sujet pour l'émission">Proposer un sujet pour l'émission</option>
         <option value="Proposer une collaboration">Proposer une collaboration</option>
