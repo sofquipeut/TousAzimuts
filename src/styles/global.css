@@ -752,22 +752,13 @@ dialog:not([open]) {
   margin: 1rem 0 0;
 }
 
-/* Encadré « journée du jour » de l'accueil (et, sur la page calendrier, l'encadré
-   « en ce moment » qui a déjà ces valeurs). La bordure prend la couleur du texte
-   (currentColor) pour suivre le thème, les palettes et le contraste forcé ; 2 px pour
-   rester bien visible aux personnes malvoyantes. */
-.encadre {
-  border: 2px solid currentColor;
-  border-radius: 6px;
-  padding: 0.9rem 1.1rem;
-  margin: 0;
-}
-
-/* Blocs carnet et pauses de l'accueil : filet orange en bas, trait vertical alterné
-   (carnet à droite, pauses à gauche) pour rappeler le bloc « dernière émission ».
-   Le trait vertical est un pseudo-élément pour pouvoir s'allonger à l'affichage. */
+/* Blocs carnet, pauses et journées de l'accueil : filet orange en bas, trait vertical
+   alterné (carnet à droite, pauses à gauche, journées à droite) pour rappeler le bloc
+   « dernière émission ». Le trait vertical est un pseudo-élément pour pouvoir s'allonger
+   à l'affichage. */
 .bloc-carnet,
-.bloc-pauses {
+.bloc-pauses,
+.bloc-journees {
   position: relative;
   border-bottom: 4px solid var(--color-accent);
   padding-bottom: 1rem;
@@ -781,8 +772,13 @@ dialog:not([open]) {
   padding-left: 1.25rem;
 }
 
+.bloc-journees {
+  padding-right: 1.25rem;
+}
+
 .bloc-carnet::after,
-.bloc-pauses::after {
+.bloc-pauses::after,
+.bloc-journees::after {
   content: "";
   position: absolute;
   top: 0;
@@ -799,9 +795,14 @@ dialog:not([open]) {
   left: 0;
 }
 
+.bloc-journees::after {
+  right: 0;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .bloc-carnet::after,
-  .bloc-pauses::after {
+  .bloc-pauses::after,
+  .bloc-journees::after {
     transform-origin: top;
     animation: trait-vertical 500ms ease-out both;
   }
