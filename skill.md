@@ -583,7 +583,12 @@ Page `/calendrier-journees-mondiales/` (lien dans la navigation).
   phrases, sans jargon ; quand la date a une raison d'être (anniversaire d'un
   inventeur, d'un médecin, d'une fondation), la dire — c'est ce qui rend le
   texte utile ; n'avancer aucun fait non vérifié (année de création,
-  organisme, prévalence).
+  organisme, prévalence). **Ne jamais recopier le nom de la journée ni sa
+  date** : les deux sont déjà affichés juste au-dessus (titre de la fiche et
+  ligne « Prochaine date »). Ouvrir sur le sujet (« Le braille est… »,
+  « Cette journée, portée par… ») et, pour la raison d'être de la date,
+  écrire « cette date » plutôt que de répéter « le 4 janvier » (remarque de
+  Sofian, 07/12/2026 : « c'est un peu redondant »).
 - **Les `desc` s'affichent dépliées, jamais dans un repli à ouvrir**, aux trois
   endroits qui listent des journées : les fiches du calendrier, l'encadré « En
   ce moment et à venir » de la même page et le bloc « Journées et semaines à
