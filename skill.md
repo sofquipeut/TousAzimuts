@@ -583,8 +583,13 @@ de Carinne, 07/12/2026).
 - **Données** : `src/data/journees.json`, une entrée par journée ou semaine
   (`n` nom, `desc` texte d'explication de deux à trois phrases, `nv` niveau :
   national / européen / international / mondial, `ty` journée ou semaine,
-  `th` thème, `r` règle de date, `src` lien source optionnel, `tag` slug d'un
-  tag existant, `e` numéros d'émissions où le sujet est évoqué).
+  `th` thème, `r` règle de date, `tag` slug d'un tag existant, `e` numéros
+  d'émissions où le sujet est évoqué). Les niveaux, types et thèmes servent aux
+  filtres et à la recherche, **ils ne s'affichent plus en clair** (la ligne
+  « Mondial — journée — Maladies et santé » a été retirée le 07/12/2026, comme
+  les liens de source, qui n'existaient que pour une partie des journées ; le
+  champ `src` a été supprimé des données — les adresses restent dans
+  l'historique git si un jour on les veut).
 - **Rédaction des `desc`** (demandées par Sofian le 07/12/2026, pour être
   affichées sous chaque date) : expliquer de quoi il s'agit, en deux ou trois
   phrases, sans jargon ; quand la date a une raison d'être (anniversaire d'un
@@ -619,8 +624,7 @@ de Carinne, 07/12/2026).
   « En ce moment et à venir » calculé avec la date du visiteur). Aucune
   bibliothèque tierce de calendrier : liste par mois, éléments HTML natifs.
 - **Règle éditoriale** : ne saisir une date que si elle est vérifiée à une
-  source officielle ; ne pas inventer de lien source (champ `src` laissé vide
-  sinon).
+  source officielle ; les liens de source ne sont pas affichés.
 
 **État actuel** : le calendrier est public (lien dans la navigation, indexé,
 présent dans le sitemap) et l'encadré « journée du jour » s'affiche en bas de

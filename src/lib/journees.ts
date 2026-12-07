@@ -18,7 +18,6 @@ export interface Journee {
   ty: string;
   th: string;
   r: Regle;
-  src?: string;
   tag?: string;
   e?: number[];
 }
@@ -105,11 +104,6 @@ export interface Contexte {
 
 function liensHtml(j: Journee, ctx: Contexte): string {
   const items: string[] = [];
-  if (j.src) {
-    items.push(
-      `<li><a href="${esc(j.src)}" target="_blank" rel="noopener">Source<span class="sr-only"> : ${esc(j.n)}</span></a></li>`
-    );
-  }
   if (j.e && j.e.length) {
     const lien = (n: number) => `<a href="${esc(ctx.lien(`/emissions/emission-${n}/`))}">émission ${n}</a>`;
     const liste = j.e
@@ -136,7 +130,6 @@ function ficheHtml(j: Journee, o: Occurrence | null, annee: number, ctx: Context
     `<p class="journee-nom"><strong>${esc(j.n)}</strong></p>` +
     date +
     desc +
-    `<p class="journee-meta">${esc(j.nv.charAt(0).toUpperCase() + j.nv.slice(1))} — ${esc(j.ty)} — ${esc(j.th)}</p>` +
     liensHtml(j, ctx) +
     `</li>`
   );
@@ -193,7 +186,6 @@ function procheItem(x: { j: Journee; o: Occurrence }): string {
   return (
     `<li><strong>${esc(x.j.n)}</strong> — ` +
     `<time datetime="${x.o.debut}">${esc(libelleDate(x.o))}</time>` +
-    (x.j.src ? ` — <a href="${esc(x.j.src)}" target="_blank" rel="noopener">Source<span class="sr-only"> : ${esc(x.j.n)}</span></a>` : '') +
     (x.j.desc ? `<p class="journee-desc">${esc(x.j.desc)}</p>` : '') +
     `</li>`
   );
