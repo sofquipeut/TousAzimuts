@@ -615,7 +615,7 @@ de Carinne, 07/12/2026).
   se fait aux deux endroits. La classe `.journee-desc` vit dans
   `global.css` ; le texte entre aussi dans `data-recherche`, donc la recherche
   du calendrier trouve une journée par un mot de sa description.
-- **Règles de date** (`r`) : `fixe` (mois, jour), `dernier-jour` (du mois),
+- **Règles de date** (`r`) : `fixe` (mois, jour), `dernier-jour` (du mois), `dernier` (dernier dimanche, lundi… du mois : m, w),
   `nieme` (n-ième jour de la semaine d'un mois, `w` : 0 dimanche à 6 samedi) et
   `annees` (dates saisies année par année, pour les semaines mobiles : à
   compléter chaque année, sinon la page affiche « Dates à confirmer »).

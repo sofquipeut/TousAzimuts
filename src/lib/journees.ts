@@ -8,6 +8,8 @@ export type Regle =
   | { t: 'dernier-jour'; m: number }
   // n-ième jour de la semaine du mois : w = 0 (dimanche) à 6 (samedi)
   | { t: 'nieme'; m: number; w: number; n: number }
+  // dernier jour de la semaine donné du mois (w = 0 dimanche à 6 samedi)
+  | { t: 'dernier'; m: number; w: number }
   // dates saisies année par année, pour les semaines qui bougent
   | { t: 'annees'; d: Record<string, [string, string]> };
 
@@ -43,6 +45,12 @@ export function occurrence(j: Journee, annee: number): Occurrence | null {
   if (r.t === 'nieme') {
     const premier = new Date(Date.UTC(annee, r.m - 1, 1)).getUTCDay();
     const d = iso(annee, r.m, 1 + ((r.w - premier + 7) % 7) + 7 * (r.n - 1));
+    return { debut: d, fin: d };
+  }
+  if (r.t === 'dernier') {
+    const nb = new Date(Date.UTC(annee, r.m, 0)).getUTCDate();
+    const w = new Date(Date.UTC(annee, r.m - 1, nb)).getUTCDay();
+    const d = iso(annee, r.m, nb - ((w - r.w + 7) % 7));
     return { debut: d, fin: d };
   }
   const p = r.d[String(annee)];
