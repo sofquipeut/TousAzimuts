@@ -448,6 +448,14 @@ dialog:not([open]) {
   color: #ffb27a;
 }
 
+/* En taille maximale, la devise se coupe en trois lignes — « Pour un », « monde plus »,
+   « accessible ». Chaque morceau devient un bloc le temps de ce réglage. Le découpage
+   reste purement visuel : les trois morceaux se suivent en ligne dans le document, avec
+   leurs espaces, donc NVDA annonce toujours « Pour un monde plus accessible » d'une traite. */
+:root[data-taille='maximale'] .site-title__accroche > span {
+  display: block;
+}
+
 .site-logo {
   height: 6rem;
   width: auto;
