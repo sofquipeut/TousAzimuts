@@ -200,6 +200,17 @@ a:hover {
   outline-offset: 2px;
 }
 
+/* L'en-tête et le pied de page restent bleus dans les deux thèmes. Le contour orange y
+   passe mal en mode clair, où il tombe sur un bleu de même valeur. On y double le trait
+   d'un anneau sombre : le liseré blanc et son liseré noir restent visibles sur le bleu,
+   quel que soit le thème choisi. */
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #14191f;
+}
+
 h1, h2, h3 {
   /* 1,2 au réglage normal, et davantage dès que l'interligne augmente. */
   line-height: calc(var(--interligne) - 0.4);
