@@ -11,7 +11,9 @@ export type Regle =
   // dernier jour de la semaine donné du mois (w = 0 dimanche à 6 samedi)
   | { t: 'dernier'; m: number; w: number }
   // dates saisies année par année, pour les semaines qui bougent
-  | { t: 'annees'; d: Record<string, [string, string]> };
+  | { t: 'annees'; d: Record<string, [string, string]> }
+  // campagne qui couvre un mois entier (Octobre rose, Movember…)
+  | { t: 'mois'; m: number };
 
 export interface Journee {
   n: string;
@@ -53,6 +55,10 @@ export function occurrence(j: Journee, annee: number): Occurrence | null {
     const d = iso(annee, r.m, nb - ((w - r.w + 7) % 7));
     return { debut: d, fin: d };
   }
+  if (r.t === 'mois') {
+    const nb = new Date(Date.UTC(annee, r.m, 0)).getUTCDate();
+    return { debut: iso(annee, r.m, 1), fin: iso(annee, r.m, nb) };
+  }
   const p = r.d[String(annee)];
   return p ? { debut: p[0], fin: p[1] } : null;
 }
@@ -73,6 +79,11 @@ export function libelleDate(o: Occurrence): string {
   const d = parties(o.debut);
   if (o.debut === o.fin) return `${JOURS[d.w]} ${num(d.j)} ${MOIS[d.m - 1]} ${d.a}`;
   const f = parties(o.fin);
+  const dernierJour = new Date(Date.UTC(d.a, d.m, 0)).getUTCDate();
+  if (d.m === f.m && d.j === 1 && f.j === dernierJour) {
+    const nom = MOIS[d.m - 1];
+    return `tout le mois ${/^[aeiouéèê]/.test(nom) ? "d'" : 'de '}${nom} ${d.a}`;
+  }
   if (d.m === f.m) {
     return `du ${JOURS[d.w]} ${num(d.j)} au ${JOURS[f.w]} ${num(f.j)} ${MOIS[f.m - 1]} ${f.a}`;
   }

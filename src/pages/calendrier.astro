@@ -22,6 +22,7 @@ const niveaux = ['national', 'européen', 'international', 'mondial'].filter((n)
   journees.some((j) => j.nv === n)
 );
 const types = Array.from(new Set(journees.map((j) => j.ty)));
+const libelleType: Record<string, string> = { journee: 'Journées', semaine: 'Semaines', mois: 'Mois' };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 
@@ -68,10 +69,10 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       </p>
       <p class="journees-filtres">
         <span class="journees-etiquette">
-          <label for="cal-type">Journée ou semaine</label>
+          <label for="cal-type">Journée, semaine ou mois</label>
           <select id="cal-type">
-            <option value="">Journées et semaines</option>
-            {types.map((t) => <option value={t}>{cap(t)}s</option>)}
+            <option value="">Toutes les dates</option>
+            {types.map((t) => <option value={t}>{libelleType[t] ?? cap(t)}</option>)}
           </select>
         </span>
         <span class="journees-etiquette">
