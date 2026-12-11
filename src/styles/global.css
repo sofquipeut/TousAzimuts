@@ -1086,6 +1086,7 @@ iframe {
 .footer-partenaires-titre {
   margin: 0 0 0.8rem;
   font-weight: 600;
+  color: #000;
 }
 .footer-partenaires {
   list-style: none;
