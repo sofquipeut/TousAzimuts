@@ -15,6 +15,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 // par les dates réelles du jour dès que la page s'affiche dans le navigateur.
 const aujourdhuiBuild = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 const anneeBuild = Number(aujourdhuiBuild.slice(0, 4));
+const moisBuild = Number(aujourdhuiBuild.slice(5, 7));
 const ctx = { lien: withBase, tagLabel };
 const situation = libelleDate({ debut: aujourdhuiBuild, fin: aujourdhuiBuild });
 
@@ -60,19 +61,21 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     <h2>Le calendrier de l'année</h2>
 
     <form class="journees-outils" role="search" aria-label="Recherche dans le calendrier" onsubmit="return false" hidden>
-      <p class="journees-champ">
-        <label for="cal-annee">Année</label>
-        <select id="cal-annee">
-          <option value={anneeBuild} selected>{anneeBuild}</option>
-          <option value={anneeBuild + 1}>{anneeBuild + 1}</option>
-        </select>
-      </p>
-      <p class="journees-champ">
-        <label for="cal-mois">Mois de l'année</label>
-        <select id="cal-mois">
-          <option value="">Tous les mois</option>
-          {nomsMois.map((nom, i) => <option value={i + 1}>{nom}</option>)}
-        </select>
+      <p class="journees-filtres">
+        <span class="journees-etiquette">
+          <label for="cal-mois">Mois</label>
+          <select id="cal-mois">
+            <option value="">Tous les mois</option>
+            {nomsMois.map((nom, i) => <option value={i + 1} selected={i + 1 === moisBuild}>{nom}</option>)}
+          </select>
+        </span>
+        <span class="journees-etiquette">
+          <label for="cal-annee">Année</label>
+          <select id="cal-annee">
+            <option value={anneeBuild} selected>{anneeBuild}</option>
+            <option value={anneeBuild + 1}>{anneeBuild + 1}</option>
+          </select>
+        </span>
       </p>
       <p class="journees-champ">
         <label for="cal-q">Rechercher une journée, une semaine ou un thème</label>
@@ -224,6 +227,9 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     });
 
     annee.value = String(anneeCourante);
+    // Le mois en cours par défaut : le visiteur tombe sur ce qui le concerne
+    // aujourd'hui, et « Tous les mois » reste à un cran de flèche.
+    mois.value = String(Number(aujourdhui.slice(5, 7)));
     rendre();
   </script>
 
