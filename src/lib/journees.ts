@@ -180,7 +180,7 @@ export function calendrierHtml(liste: Journee[], annee: number, ctx: Contexte): 
     const duMois = avec.filter((x) => moisDe(x.o) === m);
     if (!duMois.length) continue;
     html +=
-      `<section class="cal-mois" aria-labelledby="cal-mois-${m}">` +
+      `<section class="cal-mois" data-mois="${m}" aria-labelledby="cal-mois-${m}">` +
       `<h3 id="cal-mois-${m}">${nomMois(m).charAt(0).toUpperCase() + nomMois(m).slice(1)} ${annee}</h3>` +
       `<ul class="cal-liste">${duMois.map((x) => ficheHtml(x.j, x.o, annee, ctx)).join('')}</ul></section>`;
   }

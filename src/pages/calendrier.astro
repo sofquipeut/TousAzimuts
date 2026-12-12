@@ -21,6 +21,10 @@ const situation = libelleDate({ debut: aujourdhuiBuild, fin: aujourdhuiBuild });
 const niveaux = ['national', 'européen', 'international', 'mondial'].filter((n) =>
   journees.some((j) => j.nv === n)
 );
+const nomsMois = [
+  'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+  'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
+];
 const types = Array.from(new Set(journees.map((j) => j.ty)));
 const libelleType: Record<string, string> = { journee: 'Journées', semaine: 'Semaines', mois: 'Mois' };
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -55,12 +59,19 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
     <h2>Le calendrier de l'année</h2>
 
-    <form class="journees-outils" role="search" aria-label="Recherche dans le calendrier" onsubmit="return false">
+    <form class="journees-outils" role="search" aria-label="Recherche dans le calendrier" onsubmit="return false" hidden>
       <p class="journees-champ">
         <label for="cal-annee">Année</label>
         <select id="cal-annee">
           <option value={anneeBuild} selected>{anneeBuild}</option>
           <option value={anneeBuild + 1}>{anneeBuild + 1}</option>
+        </select>
+      </p>
+      <p class="journees-champ">
+        <label for="cal-mois">Mois de l'année</label>
+        <select id="cal-mois">
+          <option value="">Tous les mois</option>
+          {nomsMois.map((nom, i) => <option value={i + 1}>{nom}</option>)}
         </select>
       </p>
       <p class="journees-champ">
@@ -84,8 +95,9 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
         </span>
         <button type="button" id="cal-raz">Tout afficher</button>
       </p>
-      <p class="journees-saut"><a href="#cal-conteneur">Aller au calendrier</a></p>
     </form>
+
+    <p class="journees-saut"><a href="#cal-conteneur">Aller au calendrier</a></p>
 
     <p id="cal-compteur" class="journees-compteur" role="status" aria-live="polite"></p>
 
@@ -121,6 +133,15 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     const anneeCourante = Number(aujourdhui.slice(0, 4));
 
     const annee = document.getElementById('cal-annee') as HTMLSelectElement;
+    const mois = document.getElementById('cal-mois') as HTMLSelectElement;
+    const outils = document.querySelector('.journees-outils') as HTMLFormElement;
+    // Le formulaire reste caché dans le HTML : sans JavaScript, des filtres
+    // visibles mais sans effet vaudraient moins que pas de filtres du tout.
+    outils.hidden = false;
+    const nomsMois = [
+      'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+      'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
+    ];
     const champ = document.getElementById('cal-q') as HTMLInputElement;
     const niveau = document.getElementById('cal-niveau') as HTMLSelectElement;
     const type = document.getElementById('cal-type') as HTMLSelectElement;
@@ -149,25 +170,35 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       const q = aplatir(champ.value);
       const nv = niveau.value;
       const ty = type.value;
-      const fiches = Array.from(conteneur.querySelectorAll('.journee')) as HTMLElement[];
+      const mo = mois.value;
+      const sections = Array.from(conteneur.querySelectorAll('.cal-mois')) as HTMLElement[];
       let visibles = 0;
-      for (const f of fiches) {
-        const ok =
-          (!q || (f.dataset.recherche || '').includes(q)) &&
-          (!nv || f.dataset.niveau === nv) &&
-          (!ty || f.dataset.type === ty);
-        f.hidden = !ok;
-        if (ok) visibles++;
-      }
-      for (const s of Array.from(conteneur.querySelectorAll('.cal-mois')) as HTMLElement[]) {
-        s.hidden = !s.querySelector('.journee:not([hidden])');
+      let moisTotal = 0;
+      for (const s of sections) {
+        // Une section sans data-mois est celle des « dates à confirmer » :
+        // elle n'apparaît que lorsque aucun mois n'est choisi.
+        const dansMois = !mo || s.dataset.mois === mo;
+        const fiches = Array.from(s.querySelectorAll('.journee')) as HTMLElement[];
+        let lisibles = 0;
+        for (const f of fiches) {
+          const ok =
+            dansMois &&
+            (!q || (f.dataset.recherche || '').includes(q)) &&
+            (!nv || f.dataset.niveau === nv) &&
+            (!ty || f.dataset.type === ty);
+          f.hidden = !ok;
+          if (ok) lisibles++;
+        }
+        s.hidden = lisibles === 0;
+        visibles += lisibles;
+        if (dansMois) moisTotal += fiches.length;
       }
       aucun.hidden = visibles !== 0;
-      const total = fiches.length;
+      const periode = mo ? `${nomsMois[Number(mo) - 1]} ${annee.value}` : `l'année ${annee.value}`;
       const texte =
-        visibles === total
-          ? `${total} journées et semaines pour ${annee.value}.`
-          : `${visibles} sur ${total} affichée${visibles > 1 ? 's' : ''} pour ${annee.value}.`;
+        visibles === moisTotal
+          ? `${moisTotal} journées et semaines pour ${periode}.`
+          : `${visibles} sur ${moisTotal} affichée${visibles > 1 ? 's' : ''} pour ${periode}.`;
       // Annonce différée : le lecteur d'écran ne lit que le résultat final de la frappe.
       clearTimeout(minuteur);
       minuteur = setTimeout(() => { compteur.textContent = texte; }, 600);
@@ -182,10 +213,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     champ.addEventListener('input', appliquer);
     niveau.addEventListener('change', appliquer);
     type.addEventListener('change', appliquer);
+    mois.addEventListener('change', appliquer);
     raz.addEventListener('click', () => {
       champ.value = '';
       niveau.value = '';
       type.value = '';
+      mois.value = '';
       appliquer();
       champ.focus();
     });
