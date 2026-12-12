@@ -195,7 +195,7 @@ export function calendrierHtml(liste: Journee[], annee: number, ctx: Contexte): 
 }
 
 /** Journées en cours aujourd'hui et prochaines à venir. */
-export function proches(liste: Journee[], aujourdhui: string, combien = 3) {
+export function proches(liste: Journee[], aujourdhui: string, combien = 1) {
   const annee = Number(aujourdhui.slice(0, 4));
   const toutes: { j: Journee; o: Occurrence }[] = [];
   for (const a of [annee - 1, annee, annee + 1]) {
@@ -229,7 +229,7 @@ export function prochesHtml(liste: Journee[], aujourdhui: string): string {
     (enCours.length
       ? `<ul>${enCours.map(procheItem).join('')}</ul>`
       : `<p>Aucune journée ni semaine du calendrier n'a lieu aujourd'hui.</p>`) +
-    `<h3>Les prochaines</h3>` +
+    `<h3>${aVenir.length > 1 ? 'Les prochaines' : 'La prochaine'}</h3>` +
     (aVenir.length
       ? `<ul>${aVenir.map(procheItem).join('')}</ul>`
       : `<p>Aucune date à venir n'est encore enregistrée.</p>`)
