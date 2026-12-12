@@ -100,8 +100,6 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       </p>
     </form>
 
-    <p class="journees-saut"><a href="#cal-conteneur">Aller au calendrier</a></p>
-
     <p id="cal-compteur" class="journees-compteur" role="status" aria-live="polite"></p>
 
     <div id="cal-conteneur" tabindex="-1" set:html={calendrierHtml(journees, anneeBuild, ctx)} />
@@ -256,7 +254,6 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit;
     }
     .journees-compteur { font-weight: bold; margin: 1.5em 0 1em; }
-    .journees-saut { margin: 0.8em 0 0; }
     #cal-conteneur:focus { outline: none; }
     .cal-mois h3 { margin: 2rem 0 0.5rem; }
     .cal-liste { list-style: none; padding: 0; margin: 0; }
