@@ -154,12 +154,25 @@ function ficheHtml(j: Journee, o: Occurrence | null, annee: number, ctx: Context
   );
 }
 
+/**
+ * Ordre d'affichage des journées et des campagnes : par date, puis une
+ * campagne d'un mois entier avant les journées datées du même jour (Octobre
+ * rose doit ouvrir octobre), puis par nom.
+ */
+function cmpOcc(a: { j: Journee; o: Occurrence }, b: { j: Journee; o: Occurrence }): number {
+  return (
+    a.o.debut.localeCompare(b.o.debut) ||
+    (a.j.ty === 'mois' ? 0 : 1) - (b.j.ty === 'mois' ? 0 : 1) ||
+    a.j.n.localeCompare(b.j.n, 'fr')
+  );
+}
+
 /** Calendrier d'une année : une section par mois, puis les dates à confirmer. */
 export function calendrierHtml(liste: Journee[], annee: number, ctx: Contexte): string {
   const avec = liste
     .map((j) => ({ j, o: occurrence(j, annee) }))
     .filter((x): x is { j: Journee; o: Occurrence } => x.o !== null)
-    .sort((a, b) => a.o.debut.localeCompare(b.o.debut) || a.j.n.localeCompare(b.j.n, 'fr'));
+    .sort(cmpOcc);
   const sans = liste.filter((j) => occurrence(j, annee) === null);
 
   let html = '';
@@ -193,10 +206,10 @@ export function proches(liste: Journee[], aujourdhui: string, combien = 3) {
   }
   const enCours = toutes
     .filter((x) => x.o.debut <= aujourdhui && aujourdhui <= x.o.fin)
-    .sort((a, b) => a.o.debut.localeCompare(b.o.debut));
+    .sort(cmpOcc);
   const aVenir = toutes
     .filter((x) => x.o.debut > aujourdhui)
-    .sort((a, b) => a.o.debut.localeCompare(b.o.debut) || a.j.n.localeCompare(b.j.n, 'fr'))
+    .sort(cmpOcc)
     .slice(0, combien);
   return { enCours, aVenir };
 }
