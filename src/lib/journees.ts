@@ -167,7 +167,12 @@ function cmpOcc(a: { j: Journee; o: Occurrence }, b: { j: Journee; o: Occurrence
   );
 }
 
-/** Calendrier d'une année : une section par mois, puis les dates à confirmer. */
+/**
+ * Calendrier d'une année : une section par mois, puis les dates à confirmer.
+ * Tous les mois sont écrits dans le HTML, y compris sans JavaScript. Le filtrage
+ * sur le mois en cours se fait par un script en ligne, pendant l'analyse du
+ * document : voir calendrier.astro.
+ */
 export function calendrierHtml(liste: Journee[], annee: number, ctx: Contexte): string {
   const avec = liste
     .map((j) => ({ j, o: occurrence(j, annee) }))

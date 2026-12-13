@@ -100,9 +100,34 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       </p>
     </form>
 
+    <script is:inline>
+      // Le formulaire est masqué dans le HTML : sans JavaScript, des filtres visibles
+      // mais sans effet vaudraient moins que pas de filtres du tout. Il est révélé ici,
+      // pendant l'analyse du document, et non dans le script de module : ainsi la page
+      // ne se décale pas une fois chargée, sous le curseur d'un lecteur d'écran.
+      document.querySelector('.journees-outils')?.removeAttribute('hidden');
+    </script>
+
     <p id="cal-compteur" class="journees-compteur" role="status" aria-live="polite"></p>
 
     <div id="cal-conteneur" tabindex="-1" set:html={calendrierHtml(journees, anneeBuild, ctx)} />
+
+    <script is:inline>
+      // Le mois en cours est masqué ici, pendant l'analyse du document, et non au
+      // chargement : la page n'a plus à se réorganiser sous le curseur du lecteur
+      // d'écran, qui annonçait un élément et en mettait un autre en évidence.
+      // Sans JavaScript, les douze mois restent affichés.
+      (function () {
+        // Même calcul que le script de module : date du visiteur à Paris.
+        var iso = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+        var mois = String(Number(iso.slice(5, 7)));
+        var sections = document.querySelectorAll('#cal-conteneur .cal-mois');
+        for (var i = 0; i < sections.length; i++) {
+          var m = sections[i].getAttribute('data-mois');
+          if (m !== mois) sections[i].hidden = true;
+        }
+      })();
+    </script>
 
     <p id="cal-aucun" class="journees-aucun" hidden>
       Aucune journée ne correspond à cette recherche. Essayez un autre mot, ou effacez les filtres
@@ -135,10 +160,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
     const annee = document.getElementById('cal-annee') as HTMLSelectElement;
     const mois = document.getElementById('cal-mois') as HTMLSelectElement;
-    const outils = document.querySelector('.journees-outils') as HTMLFormElement;
-    // Le formulaire reste caché dans le HTML : sans JavaScript, des filtres
-    // visibles mais sans effet vaudraient moins que pas de filtres du tout.
-    outils.hidden = false;
+    // Année déjà rendue au build : si le visiteur est dans la même année, le calendrier
+    // du HTML est déjà le bon, et le reconstruire n'aurait aucun effet utile. Le
+    // reconstruire réécrivait tout le contenu au chargement — la page se réorganisait
+    // sous le curseur du lecteur d'écran, qui annonçait alors un autre élément que
+    // celui qu'il mettait en évidence.
+    const anneeBuild = Number(annee.value);
     const nomsMois = [
       'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
       'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
@@ -154,7 +181,14 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     // Encadré : dates réelles du jour du visiteur.
     (document.getElementById('proches-date') as HTMLElement).textContent =
       `Aujourd'hui, nous sommes le ${libelleDate({ debut: aujourdhui, fin: aujourdhui })}.`;
-    (document.getElementById('proches-contenu') as HTMLElement).innerHTML = prochesHtml(journees, aujourdhui);
+    // Le bloc de l'encadré est déjà écrit au build : on ne le remplace que si les
+    // dates ont réellement changé, pour ne pas détruire des nœuds sous le curseur.
+    const blocProches = document.getElementById('proches-contenu') as HTMLElement;
+    const prochesNouveau = prochesHtml(journees, aujourdhui);
+    const essai = document.createElement('div');
+    essai.innerHTML = prochesNouveau;
+    const texte = (e: HTMLElement) => (e.textContent || '').replace(/\s+/g, ' ').trim();
+    if (texte(blocProches) !== texte(essai)) blocProches.innerHTML = prochesNouveau;
 
     // Années proposées : l'année en cours et la suivante.
     annee.innerHTML = '';
@@ -228,7 +262,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
     // Le mois en cours par défaut : le visiteur tombe sur ce qui le concerne
     // aujourd'hui, et « Tous les mois » reste à un cran de flèche.
     mois.value = String(Number(aujourdhui.slice(5, 7)));
-    rendre();
+    // Même année que le build : on se contente d'appliquer les filtres, sans réécrire
+    // le calendrier. Le HTML servi contient déjà toutes les fiches de l'année.
+    if (anneeCourante !== anneeBuild) {
+      rendre();
+    } else {
+      appliquer();
+    }
   </script>
 
   <style is:global>
