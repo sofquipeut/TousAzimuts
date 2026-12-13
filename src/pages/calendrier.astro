@@ -118,13 +118,18 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       // d'écran, qui annonçait un élément et en mettait un autre en évidence.
       // Sans JavaScript, les douze mois restent affichés.
       (function () {
-        // Même calcul que le script de module : date du visiteur à Paris.
-        var iso = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
-        var mois = String(Number(iso.slice(5, 7)));
+        // Même calcul que le script de module : mois local du visiteur, sans passer
+        // par une chaîne de date formatée — un format inattendu (jj/mm/aaaa selon le
+        // navigateur) donnait un mois faux, et masquait alors les douze sections.
+        var mois = String(new Date().getMonth() + 1);
         var sections = document.querySelectorAll('#cal-conteneur .cal-mois');
+        var trouve = 0;
         for (var i = 0; i < sections.length; i++) {
-          var m = sections[i].getAttribute('data-mois');
-          if (m !== mois) sections[i].hidden = true;
+          if (sections[i].getAttribute('data-mois') === mois) trouve++;
+        }
+        if (!trouve) return; // mois introuvable : on laisse tout affiché
+        for (var k = 0; k < sections.length; k++) {
+          if (sections[k].getAttribute('data-mois') !== mois) sections[k].hidden = true;
         }
       })();
     </script>
