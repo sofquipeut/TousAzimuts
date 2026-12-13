@@ -235,10 +235,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
       }
       aucun.hidden = visibles !== 0;
       const periode = mo ? `${nomsMois[Number(mo) - 1]} ${annee.value}` : `l'année ${annee.value}`;
+      // On annonce un nombre de résultats, pas un nombre de journées et de semaines :
+      // le calendrier compte aussi les campagnes d'un mois entier.
+      const resultat = (n: number) => `${n} résultat${n > 1 ? 's' : ''}`;
       const texte =
         visibles === moisTotal
-          ? `${moisTotal} journées et semaines pour ${periode}.`
-          : `${visibles} sur ${moisTotal} affichée${visibles > 1 ? 's' : ''} pour ${periode}.`;
+          ? `${resultat(moisTotal)} pour ${periode}.`
+          : `${resultat(visibles)} sur ${moisTotal} pour ${periode}.`;
       // Annonce différée : le lecteur d'écran ne lit que le résultat final de la frappe.
       clearTimeout(minuteur);
       minuteur = setTimeout(() => { compteur.textContent = texte; }, 600);
