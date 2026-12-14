@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+---
+
+<Base
+  title="Numéros utiles"
+  description="Les numéros à joindre rapidement en France : urgences, prévention du suicide, violences faites aux femmes, enfance en danger, aide aux victimes, maltraitance."
+>
+  <h1>Numéros utiles</h1>
+
+  <p>
+    Cette page réunit les numéros à joindre vite, en cas d'urgence ou de détresse. Ils sont
+    gratuits depuis la France. Chaque numéro est un lien : sur un téléphone, l'activer lance
+    l'appel.
+  </p>
+
+  <p>
+    Si une personne est en danger immédiat, le 112 reste le réflexe : il passe depuis n'importe
+    quel téléphone, même sans forfait, et bascule vers le service compétent.
+  </p>
+
+  <section aria-labelledby="titre-urgences">
+    <h2 id="titre-urgences">Urgences</h2>
+    <ul class="numeros">
+      <li>
+        <a href="tel:112">112</a> : le numéro d'urgence européen, joignable partout et sans
+        forfait. Il oriente vers le SAMU, la police ou les pompiers.
+      </li>
+      <li>
+        <a href="tel:15">15</a> : le SAMU, pour une urgence médicale — malaise, douleur intense,
+        difficulté à respirer.
+      </li>
+      <li>
+        <a href="tel:17">17</a> : la police et la gendarmerie, pour une agression, un danger
+        immédiat ou une intrusion.
+      </li>
+      <li>
+        <a href="tel:18">18</a> : les pompiers, pour un incendie, un accident, une personne
+        bloquée ou un danger dans un bâtiment.
+      </li>
+      <li>
+        <a href="tel:114">114</a> : les urgences pour les personnes sourdes ou malentendantes, par
+        SMS ou visiophone, jour et nuit. Ce numéro ne reçoit pas d'appel vocal.
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="titre-ecoute">
+    <h2 id="titre-ecoute">Écoute, violences et maltraitance</h2>
+    <ul class="numeros">
+      <li>
+        <a href="tel:3114">3114</a> : la prévention du suicide, ligne d'écoute gratuite ouverte
+        jour et nuit, pour les personnes en souffrance comme pour leur entourage.
+      </li>
+      <li>
+        <a href="tel:3919">3919</a> : Violences femmes info, qui écoute, informe et oriente les
+        femmes victimes de violences, ainsi que les témoins.
+      </li>
+      <li>
+        <a href="tel:119">119</a> : Allô enfance en danger, pour signaler un enfant en danger ou
+        qui risque de l'être, jour et nuit.
+      </li>
+      <li>
+        <a href="tel:115">115</a> : l'hébergement d'urgence, pour une personne sans abri ou sans
+        toit pour la nuit.
+      </li>
+      <li>
+        <a href="tel:3018">3018</a> : le harcèlement scolaire et le cyberharcèlement, pour les
+        jeunes victimes et leurs parents.
+      </li>
+      <li>
+        <a href="tel:116006">116 006</a> : l'aide aux victimes, information juridique et soutien
+        psychologique, sept jours sur sept.
+      </li>
+      <li>
+        <a href="tel:3977">3977</a> : les maltraitances envers les personnes âgées ou handicapées,
+        pour les victimes, les proches et les professionnels.
+      </li>
+    </ul>
+  </section>
+
+  <p>
+    Cette liste ne remplace pas l'avis d'un médecin. En cas de doute sur une urgence vitale,
+    appelez le 15 ou le 112.
+  </p>
+
+  <p>
+    Une adresse ou une association à ajouter ? Écrivez-nous par la
+    <a href={withBase('/contact/')}>page de contact</a>, ou retrouvez les associations du monde du
+    handicap dans le <a href={withBase('/carnet-adresses/')}>carnet d'adresses</a>.
+  </p>
+</Base>
