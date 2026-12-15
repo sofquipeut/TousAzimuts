@@ -1,93 +1,117 @@
 {
-  "generatedAt": "2026-12-07T19:33:26.455Z",
-  "total": 367,
-  "last30": 367,
-  "last7": 97,
-  "emissionsTotal": 177,
+  "generatedAt": "2026-12-15T01:44:44.710Z",
+  "total": 554,
+  "last30": 406,
+  "last7": 145,
+  "emissionsTotal": 280,
   "pages": [
     {
       "page_id": "accueil",
-      "total": 66,
-      "last30": 66,
-      "last7": 11
+      "total": 91,
+      "last30": 73,
+      "last7": 20
+    },
+    {
+      "page_id": "emissions/emission-180",
+      "total": 21,
+      "last30": 21,
+      "last7": 21
     },
     {
       "page_id": "emissions/emission-178",
-      "total": 16,
-      "last30": 16,
-      "last7": 0
-    },
-    {
-      "page_id": "podcast",
-      "total": 15,
-      "last30": 15,
-      "last7": 6
-    },
-    {
-      "page_id": "remerciements",
-      "total": 15,
-      "last30": 15,
+      "total": 17,
+      "last30": 10,
       "last7": 1
     },
     {
-      "page_id": "direct",
-      "total": 12,
+      "page_id": "remerciements",
+      "total": 17,
+      "last30": 3,
+      "last7": 2
+    },
+    {
+      "page_id": "podcast",
+      "total": 16,
+      "last30": 12,
+      "last7": 1
+    },
+    {
+      "page_id": "saison-10",
+      "total": 16,
       "last30": 12,
       "last7": 5
     },
     {
       "page_id": "emissions/emission-179",
-      "total": 12,
-      "last30": 12,
-      "last7": 12
+      "total": 15,
+      "last30": 15,
+      "last7": 2
     },
     {
-      "page_id": "recherche",
-      "total": 11,
+      "page_id": "contact",
+      "total": 13,
       "last30": 11,
       "last7": 2
     },
     {
-      "page_id": "saison-10",
-      "total": 11,
-      "last30": 11,
+      "page_id": "direct",
+      "total": 13,
+      "last30": 10,
       "last7": 1
     },
     {
-      "page_id": "contact",
-      "total": 10,
-      "last30": 10,
-      "last7": 4
+      "page_id": "recherche",
+      "total": 13,
+      "last30": 11,
+      "last7": 2
+    },
+    {
+      "page_id": "calendrier",
+      "total": 12,
+      "last30": 12,
+      "last7": 8
     },
     {
       "page_id": "merci",
-      "total": 10,
+      "total": 12,
       "last30": 10,
-      "last7": 5
+      "last7": 1
     },
     {
       "page_id": "carnet-adresses",
-      "total": 9,
-      "last30": 9,
+      "total": 11,
+      "last30": 5,
+      "last7": 2
+    },
+    {
+      "page_id": "accessibilite",
+      "total": 8,
+      "last30": 3,
+      "last7": 3
+    },
+    {
+      "page_id": "emissions/emission-24",
+      "total": 7,
+      "last30": 7,
       "last7": 1
     },
     {
       "page_id": "emissions/emission-138",
       "total": 6,
-      "last30": 6,
-      "last7": 2
+      "last30": 5,
+      "last7": 0
     },
     {
-      "page_id": "emissions/emission-24",
-      "total": 6,
-      "last30": 6,
+      "page_id": "confidentialite",
+      "total": 5,
+      "last30": 3,
       "last7": 1
     },
     {
-      "page_id": "accessibilite",
+      "page_id": "emissions/emission-12",
       "total": 5,
-      "last30": 5,
-      "last7": 0
+      "last30": 3,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-46",
@@ -96,40 +120,82 @@
       "last7": 0
     },
     {
-      "page_id": "confidentialite",
-      "total": 4,
-      "last30": 4,
-      "last7": 2
+      "page_id": "emissions/emission-80",
+      "total": 5,
+      "last30": 2,
+      "last7": 1
     },
     {
-      "page_id": "emissions/emission-12",
+      "page_id": "pauses-musicales",
+      "total": 5,
+      "last30": 3,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-15",
       "total": 4,
-      "last30": 4,
+      "last30": 3,
       "last7": 2
     },
     {
       "page_id": "emissions/emission-160",
       "total": 4,
-      "last30": 4,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-177",
+      "total": 4,
+      "last30": 2,
       "last7": 1
     },
     {
       "page_id": "emissions/emission-65",
       "total": 4,
-      "last30": 4,
+      "last30": 3,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-80",
+      "page_id": "emissions/emission-86",
+      "total": 4,
+      "last30": 3,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-98",
       "total": 4,
       "last30": 4,
+      "last7": 2
+    },
+    {
+      "page_id": "tags/legislation",
+      "total": 4,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-102",
+      "total": 3,
+      "last30": 1,
       "last7": 1
     },
     {
       "page_id": "emissions/emission-110",
       "total": 3,
+      "last30": 2,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-112",
+      "total": 3,
       "last30": 3,
       "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-122",
+      "total": 3,
+      "last30": 3,
+      "last7": 3
     },
     {
       "page_id": "emissions/emission-133",
@@ -138,75 +204,189 @@
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-165",
+      "page_id": "emissions/emission-14",
       "total": 3,
       "last30": 3,
-      "last7": 2
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-151",
+      "total": 3,
+      "last30": 3,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-152",
+      "total": 3,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-165",
+      "total": 3,
+      "last30": 2,
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-176",
       "total": 3,
-      "last30": 3,
-      "last7": 1
+      "last30": 2,
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-18",
       "total": 3,
       "last30": 3,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-22",
       "total": 3,
       "last30": 3,
-      "last7": 3
+      "last7": 0
     },
     {
-      "page_id": "emissions/emission-86",
+      "page_id": "emissions/emission-23",
+      "total": 3,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-25",
+      "total": 3,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-59",
       "total": 3,
       "last30": 3,
-      "last7": 0
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-91",
+      "total": 3,
+      "last30": 3,
+      "last7": 2
     },
     {
       "page_id": "emissions/emission-96",
       "total": 3,
-      "last30": 3,
+      "last30": 0,
       "last7": 0
     },
     {
-      "page_id": "pauses-musicales",
+      "page_id": "numeros-utiles",
       "total": 3,
       "last30": 3,
+      "last7": 3
+    },
+    {
+      "page_id": "saison-1",
+      "total": 3,
+      "last30": 2,
       "last7": 1
     },
     {
-      "page_id": "tags/legislation",
+      "page_id": "tags/international",
       "total": 3,
       "last30": 3,
+      "last7": 2
+    },
+    {
+      "page_id": "tags/maladie-chronique",
+      "total": 3,
+      "last30": 2,
       "last7": 1
     },
     {
-      "page_id": "emissions/emission-102",
+      "page_id": "calendrier-journees-mondiales",
       "total": 2,
       "last30": 2,
       "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-1",
+      "total": 2,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-106",
+      "total": 2,
+      "last30": 2,
+      "last7": 2
+    },
+    {
+      "page_id": "emissions/emission-111",
+      "total": 2,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-114",
+      "total": 2,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-118",
+      "total": 2,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-119",
+      "total": 2,
+      "last30": 2,
+      "last7": 2
     },
     {
       "page_id": "emissions/emission-13",
       "total": 2,
-      "last30": 2,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-131",
+      "total": 2,
+      "last30": 1,
       "last7": 1
     },
     {
-      "page_id": "emissions/emission-14",
+      "page_id": "emissions/emission-134",
       "total": 2,
-      "last30": 2,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-142",
+      "total": 2,
+      "last30": 1,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-143",
       "total": 2,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-144",
+      "total": 2,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-145",
+      "total": 2,
       "last30": 2,
+      "last7": 2
+    },
+    {
+      "page_id": "emissions/emission-148",
+      "total": 2,
+      "last30": 1,
       "last7": 1
     },
     {
@@ -216,63 +396,63 @@
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-15",
+      "page_id": "emissions/emission-157",
       "total": 2,
-      "last30": 2,
-      "last7": 1
+      "last30": 1,
+      "last7": 0
     },
     {
-      "page_id": "emissions/emission-152",
+      "page_id": "emissions/emission-159",
       "total": 2,
-      "last30": 2,
-      "last7": 0
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-162",
       "total": 2,
       "last30": 2,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-169",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-17",
+      "total": 2,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-174",
+      "total": 2,
+      "last30": 2,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-175",
       "total": 2,
       "last30": 2,
-      "last7": 1
+      "last7": 0
     },
     {
-      "page_id": "emissions/emission-177",
+      "page_id": "emissions/emission-2",
       "total": 2,
       "last30": 2,
-      "last7": 0
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-20",
       "total": 2,
-      "last30": 2,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-23",
-      "total": 2,
-      "last30": 2,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-25",
-      "total": 2,
-      "last30": 2,
+      "last30": 1,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-43",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
     },
     {
@@ -285,82 +465,142 @@
       "page_id": "emissions/emission-53",
       "total": 2,
       "last30": 2,
-      "last7": 2
-    },
-    {
-      "page_id": "emissions/emission-59",
-      "total": 2,
-      "last30": 2,
-      "last7": 2
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-6",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-77",
       "total": 2,
-      "last30": 2,
+      "last30": 1,
       "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-81",
+      "total": 2,
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-83",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-85",
+      "total": 2,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-90",
+      "total": 2,
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-92",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-98",
+      "page_id": "emissions/emission-93",
       "total": 2,
-      "last30": 2,
-      "last7": 0
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-99",
       "total": 2,
-      "last30": 2,
-      "last7": 1
-    },
-    {
-      "page_id": "saison-1",
-      "total": 2,
-      "last30": 2,
-      "last7": 1
+      "last30": 1,
+      "last7": 0
     },
     {
       "page_id": "saison-9",
       "total": 2,
-      "last30": 2,
+      "last30": 0,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-1",
-      "total": 1,
+      "page_id": "tags/aidants",
+      "total": 2,
+      "last30": 2,
+      "last7": 2
+    },
+    {
+      "page_id": "tags/emploi",
+      "total": 2,
       "last30": 1,
       "last7": 1
+    },
+    {
+      "page_id": "tags/handicap-invisible",
+      "total": 2,
+      "last30": 2,
+      "last7": 1
+    },
+    {
+      "page_id": "tags/handicap-psychique",
+      "total": 2,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "tags/sport",
+      "total": 2,
+      "last30": 1,
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-101",
       "total": 1,
       "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-104",
+      "total": 1,
+      "last30": 1,
       "last7": 1
     },
     {
-      "page_id": "emissions/emission-111",
+      "page_id": "emissions/emission-107",
       "total": 1,
       "last30": 1,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-114",
+      "page_id": "emissions/emission-108",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-109",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-11",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-113",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-115",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -369,7 +609,7 @@
       "page_id": "emissions/emission-116",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-117",
@@ -378,7 +618,19 @@
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-118",
+      "page_id": "emissions/emission-120",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-121",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-123",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -387,46 +639,46 @@
       "page_id": "emissions/emission-124",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-125",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-129",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-131",
+      "page_id": "emissions/emission-132",
       "total": 1,
       "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-134",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-135",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-142",
+      "page_id": "emissions/emission-136",
       "total": 1,
       "last30": 1,
-      "last7": 0
+      "last7": 1
     },
     {
-      "page_id": "emissions/emission-144",
+      "page_id": "emissions/emission-137",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-139",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -440,35 +692,11 @@
     {
       "page_id": "emissions/emission-147",
       "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-148",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-151",
-      "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-153",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-157",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-159",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -477,54 +705,78 @@
       "page_id": "emissions/emission-16",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-164",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
-      "page_id": "emissions/emission-17",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-174",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-19",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-2",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-26",
-      "total": 1,
-      "last30": 1,
-      "last7": 1
-    },
-    {
-      "page_id": "emissions/emission-3",
+      "page_id": "emissions/emission-166",
       "total": 1,
       "last30": 1,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-31",
+      "page_id": "emissions/emission-168",
       "total": 1,
       "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-170",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-171",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-172",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-19",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-21",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-26",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-28",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-3",
+      "total": 1,
+      "last30": 0,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-31",
+      "total": 1,
+      "last30": 0,
       "last7": 0
     },
     {
@@ -534,27 +786,57 @@
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-55",
+      "page_id": "emissions/emission-52",
       "total": 1,
       "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-55",
+      "total": 1,
+      "last30": 0,
       "last7": 0
     },
     {
       "page_id": "emissions/emission-62",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-66",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "emissions/emission-69",
       "total": 1,
+      "last30": 0,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-74",
+      "total": 1,
       "last30": 1,
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-78",
+      "page_id": "emissions/emission-75",
       "total": 1,
       "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-76",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "emissions/emission-78",
+      "total": 1,
+      "last30": 0,
       "last7": 0
     },
     {
@@ -564,31 +846,7 @@
       "last7": 0
     },
     {
-      "page_id": "emissions/emission-81",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-85",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-90",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-91",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "emissions/emission-93",
+      "page_id": "emissions/emission-82",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -597,10 +855,16 @@
       "page_id": "emissions/emission-94",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "emissions/emission-95",
+      "total": 1,
+      "last30": 1,
+      "last7": 0
+    },
+    {
+      "page_id": "emissions/emission-97",
       "total": 1,
       "last30": 1,
       "last7": 1
@@ -608,11 +872,17 @@
     {
       "page_id": "saison-2",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
     },
     {
       "page_id": "saison-4",
+      "total": 1,
+      "last30": 0,
+      "last7": 0
+    },
+    {
+      "page_id": "saison-5",
       "total": 1,
       "last30": 1,
       "last7": 0
@@ -620,26 +890,38 @@
     {
       "page_id": "tags/accessibilite-numerique",
       "total": 1,
-      "last30": 1,
+      "last30": 0,
       "last7": 0
+    },
+    {
+      "page_id": "tags/audiodescription",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
+    },
+    {
+      "page_id": "tags/braille",
+      "total": 1,
+      "last30": 1,
+      "last7": 1
     },
     {
       "page_id": "tags/culture",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
       "page_id": "tags/deficience-auditive",
       "total": 1,
       "last30": 1,
-      "last7": 1
+      "last7": 0
     },
     {
-      "page_id": "tags/emploi",
+      "page_id": "tags/deficience-visuelle",
       "total": 1,
       "last30": 1,
-      "last7": 0
+      "last7": 1
     },
     {
       "page_id": "tags/handicap-intellectuel",
@@ -648,40 +930,54 @@
       "last7": 0
     },
     {
-      "page_id": "tags/handicap-invisible",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "tags/handicap-psychique",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "tags/international",
+      "page_id": "tags/handicap-moteur",
       "total": 1,
       "last30": 1,
       "last7": 1
     },
     {
-      "page_id": "tags/maladie-chronique",
+      "page_id": "tags/sante",
       "total": 1,
       "last30": 1,
-      "last7": 0
-    },
-    {
-      "page_id": "tags/sport",
-      "total": 1,
-      "last30": 1,
-      "last7": 0
+      "last7": 1
     }
   ],
   "daily": [
     {
+      "day": "2026-12-15",
+      "views": 1
+    },
+    {
+      "day": "2026-12-14",
+      "views": 19
+    },
+    {
+      "day": "2026-12-13",
+      "views": 11
+    },
+    {
+      "day": "2026-12-12",
+      "views": 11
+    },
+    {
+      "day": "2026-12-11",
+      "views": 19
+    },
+    {
+      "day": "2026-12-10",
+      "views": 18
+    },
+    {
+      "day": "2026-12-09",
+      "views": 66
+    },
+    {
+      "day": "2026-12-08",
+      "views": 36
+    },
+    {
       "day": "2026-12-07",
-      "views": 8
+      "views": 14
     },
     {
       "day": "2026-12-06",
@@ -766,34 +1062,6 @@
     {
       "day": "2026-11-16",
       "views": 5
-    },
-    {
-      "day": "2026-11-15",
-      "views": 19
-    },
-    {
-      "day": "2026-11-14",
-      "views": 8
-    },
-    {
-      "day": "2026-11-13",
-      "views": 7
-    },
-    {
-      "day": "2026-11-12",
-      "views": 25
-    },
-    {
-      "day": "2026-11-11",
-      "views": 30
-    },
-    {
-      "day": "2026-11-10",
-      "views": 29
-    },
-    {
-      "day": "2026-11-09",
-      "views": 30
     }
   ]
 }
