@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import Comments from '../components/Comments.astro';
 import { withBase } from '../lib/url';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <Base
@@ -90,4 +93,11 @@ import { withBase } from '../lib/url';
     <a href={withBase('/contact/')}>page de contact</a>, ou retrouvez les associations du monde du
     handicap dans le <a href={withBase('/carnet-adresses/')}>carnet d'adresses</a>.
   </p>
+
+  <Comments
+    pageId="numeros-utiles"
+    pageUrl={canonicalUrl}
+    pageTitle="Numéros utiles"
+    intro="Un numéro oublié, un numéro qui n'est plus valable, une information inexacte ? Dites-le nous ici, et signalez-nous aussi tout problème d'accessibilité ou de confort d'utilisation de cette page : vos commentaires sont les bienvenus !"
+  />
 </Base>
