@@ -133,12 +133,14 @@
   "intro": "Livres audio, sagas MP3, séries audio, BD audio et feuilletons : les titres dont nous avons parlé, avec l'émission où les retrouver. Un même titre cité deux fois n'apparaît qu'une seule fois, avec ses deux renvois.",
   "items": [
    {
-    "n": "Reflet d'Acide",
+    "n": "Reflets d'Acide",
     "g": "saga MP3",
     "s": "Julien",
     "e": [
      2
-    ]
+    ],
+    "a": "JBX",
+    "x": "JBX en a aussi tiré un jeu de plateau du même titre, financé en 2018."
    },
    {
     "n": "Clyde Vanilla",
