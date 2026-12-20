@@ -64,15 +64,9 @@ const intro = [
       {intro.map((p) => <p>{p}</p>)}
     </div>
 
-    <h2 id="pm-continu">Écouter en continu sur YouTube</h2>
     <p>
-      {avecYoutube} morceaux sur {total} sont disponibles sur YouTube. Nous les avons réunis dans une playlist, dans
-      l'ordre des émissions, pour les écouter à la suite.
-    </p>
-    <p>
-      <a href={playlistUrl} target="_blank" rel="noopener">
-        Écouter la playlist Tous Azimuts - Pauses musicales<span class="sr-only"> (s'ouvre sur YouTube)</span>
-      </a>
+      {avecYoutube} morceaux sur {total} sont disponibles sur YouTube. Nous les avons réunis dans une
+      playlist, dans l'ordre des émissions, pour les écouter à la suite.
     </p>
 
     <h2 id="pm-recherche">Chercher un morceau</h2>
@@ -87,6 +81,11 @@ const intro = [
       </p>
       <p class="pm-saut"><a href="#pm-liste">Aller à la liste des pauses musicales</a></p>
     </form>
+    <p class="pm-playlist">
+      <a class="bouton-youtube" href={playlistUrl} target="_blank" rel="noopener">
+        Écouter la playlist sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
+      </a>
+    </p>
 
     <p id="pm-compteur" class="pm-compteur" role="status" aria-live="polite">{total} morceaux.</p>
 
@@ -136,6 +135,11 @@ const intro = [
 
     <p id="pm-aucun" class="pm-aucun" hidden>
       Aucun morceau ne correspond à cette recherche. Essayez un autre mot, ou utilisez le bouton « Tout afficher ».
+    </p>
+    <p class="pm-playlist">
+      <a class="bouton-youtube" href={playlistUrl} target="_blank" rel="noopener">
+        Écouter la playlist sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
+      </a>
     </p>
 
     <Comments
@@ -210,6 +214,7 @@ const intro = [
     .pm-aide { font-size: 0.9em; margin: 0.4em 0 1em; }
     .pm-boutons button { padding: 0.5em 1em; font-size: 1em; cursor: pointer; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; }
     .pm-saut { margin: 0.8em 0 0; }
+    .pm-playlist { margin: 1.2em 0; }
     .pm-compteur { font-weight: bold; margin: 1.5em 0 1em; }
     .pm-liste:focus { outline: none; }
     .pm-emission { padding: 1em 0; }
