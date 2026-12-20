@@ -99,6 +99,7 @@ const estAccueil = /^\/(index\.html)?$/.test(Astro.url.pathname);
           <li><a href={withBase(`/${current.slug}/`)}>Saison {current.data.number} (en cours)</a></li>
         )}
         <li><a href={withBase('/pauses-musicales/')}>Pauses musicales</a></li>
+        <li><a href={withBase('/livres-audio/')}>Livres audio</a></li>
         <li><a href={withBase('/carnet-adresses/')}>Carnet d'adresses</a></li>
         <li><a href={withBase('/calendrier/')}>Calendrier</a></li>
         <li><a href={withBase('/numeros-utiles/')}>Numéros utiles</a></li>

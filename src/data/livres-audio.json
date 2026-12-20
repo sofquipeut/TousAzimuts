@@ -1,0 +1,398 @@
+[
+ {
+  "id": "ou-ecouter",
+  "titre": "Où trouver un livre audio",
+  "intro": "Trois bibliothèques sonores et deux dispositifs d'accès à la lecture, cités à l'antenne : c'est par là que commence presque toute découverte, quand on ne peut plus lire l'imprimé.",
+  "items": [
+   {
+    "n": "Éole, la bibliothèque sonore de l'Association Valentin Haüy",
+    "x": "Des milliers de livres audio prêtés aux personnes empêchées de lire, dans le cadre de l'exception au droit d'auteur. Depuis fin 2023, la bibliothèque se pilote aussi à la voix avec Alexa, grâce à un partenariat entre l'AVH et Amazon. On y trouve également L'Odeur du si bémol d'Oliver Sacks, recommandé à l'antenne, et les six romans du prix littéraire inclusif des médiathèques de Charenton-le-Pont, dont L'Œil de la perdrix de Christian Astolfi, lauréat 2026.",
+    "e": [
+     3,
+     121,
+     178,
+     179
+    ]
+   },
+   {
+    "n": "BNFA, la Bibliothèque numérique francophone accessible",
+    "x": "Des milliers de livres audio également, ouverts sur justificatif aux personnes empêchées de lire. Un étudiant malvoyant en histoire y a raconté comment il trouve les manuels dont il a besoin.",
+    "e": [
+     3,
+     177
+    ]
+   },
+   {
+    "n": "La Bibliothèque sonore de Toulouse",
+    "x": "Des donneuses de voix y enregistrent les livres que les personnes empêchées de lire ne peuvent pas lire autrement ; deux d'entre elles ont raconté leur travail à l'antenne.",
+    "e": [
+     166
+    ]
+   },
+   {
+    "n": "Mangomics-Access",
+    "x": "Association née d'une amitié entre une passionnée de mangas et son amie non-voyante : elle transcrit mangas, comics et BD en gardant les dialogues et en racontant les images, en texte ou en audio, gratuitement et sur justificatif.",
+    "e": [
+     177
+    ]
+   },
+   {
+    "n": "La rentrée littéraire accessible",
+    "x": "La Bibliothèque nationale de France, le Centre national du livre et le Syndicat national de l'édition s'associent chaque année pour proposer les nouveautés en gros caractères et au format DAISY : 79 éditeurs et 371 titres à la rentrée 2018.",
+    "e": [
+     22
+    ]
+   }
+  ]
+ },
+ {
+  "id": "titres",
+  "titre": "Titres cités à l'antenne",
+  "intro": "Livres audio, sagas MP3, séries audio, BD audio et feuilletons : les titres dont nous avons parlé, avec l'émission où les retrouver. Un même titre cité deux fois n'apparaît qu'une seule fois, avec ses deux renvois.",
+  "items": [
+   {
+    "n": "Reflet d'Acide",
+    "g": "saga MP3",
+    "s": "Julien",
+    "e": [
+     2
+    ]
+   },
+   {
+    "n": "Clyde Vanilla",
+    "a": "Antoine Daniel",
+    "g": "saga MP3",
+    "s": "Julien",
+    "e": [
+     2
+    ]
+   },
+   {
+    "n": "Le Donjon de Naheulbeuk",
+    "g": "saga MP3",
+    "s": "Julien",
+    "e": [
+     2
+    ]
+   },
+   {
+    "n": "Milhana",
+    "g": "saga MP3",
+    "s": "Julien",
+    "e": [
+     2
+    ]
+   },
+   {
+    "n": "Le Seigneur des Anneaux",
+    "g": "livre audio officiel",
+    "p": "AudioLib",
+    "s": "Julien",
+    "x": "Lu par Thierry Janssen.",
+    "e": [
+     12
+    ]
+   },
+   {
+    "n": "Dune",
+    "g": "livre audio de 18 heures",
+    "p": "Lizzie",
+    "s": "Julien",
+    "x": "L'occasion d'une comparaison des plateformes d'écoute.",
+    "e": [
+     34
+    ]
+   },
+   {
+    "n": "L'École de Magie d'Elentil",
+    "g": "livre audio interactif",
+    "s": "Julien",
+    "x": "Conçu avec des enfants déficients visuels.",
+    "e": [
+     40
+    ]
+   },
+   {
+    "n": "Les Maîtres du Mystère",
+    "g": "feuilleton radiophonique",
+    "s": "Julien",
+    "x": "Dans une chronique sur l'âge d'or des feuilletons et le renouveau des fictions sonores.",
+    "e": [
+     46
+    ]
+   },
+   {
+    "n": "Carthago",
+    "g": "BD audio",
+    "p": "blynd",
+    "s": "Julien",
+    "x": "Thriller mêlant créature préhistorique et aventures. Le sommaire de l'émission 80 l'écrit « Cartago ».",
+    "e": [
+     60,
+     80
+    ]
+   },
+   {
+    "n": "The Sandman",
+    "a": "Neil Gaiman",
+    "g": "série audio",
+    "p": "Audible",
+    "s": "Julien",
+    "x": "Adaptée des comics, en français depuis février 2021.",
+    "e": [
+     70
+    ]
+   },
+   {
+    "n": "Si ça saigne",
+    "a": "Stephen King",
+    "g": "livre audio",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     77
+    ]
+   },
+   {
+    "n": "Arkane",
+    "a": "Pierre Bordage",
+    "g": "livre audio",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     77
+    ]
+   },
+   {
+    "n": "Les 7 Morts d'Evelyn Hardcastle",
+    "a": "Stuart Turton",
+    "g": "livre audio",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     77
+    ]
+   },
+   {
+    "n": "Long John Silver",
+    "g": "BD audio",
+    "p": "blynd",
+    "s": "Julien",
+    "x": "Avec comédiens et bruitages.",
+    "e": [
+     80
+    ]
+   },
+   {
+    "n": "Jack et la grande aventure du cochon de Noël",
+    "a": "J. K. Rowling",
+    "g": "conte en livre audio",
+    "p": "Audible",
+    "s": "Julien",
+    "x": "Une production immersive.",
+    "e": [
+     84
+    ]
+   },
+   {
+    "n": "Beethoven, le prix de la liberté",
+    "g": "série audio",
+    "s": "Julien",
+    "x": "Un épisode clé de la vie du compositeur : la surdité, et le refus de tout compromis.",
+    "e": [
+     93
+    ]
+   },
+   {
+    "n": "Blackwater",
+    "a": "Michael McDowell",
+    "g": "saga en livre audio, six tomes",
+    "p": "Audible",
+    "s": "Julien",
+    "x": "Lue par Olivia Nicosia.",
+    "e": [
+     94,
+     98
+    ]
+   },
+   {
+    "n": "Dernière Terre",
+    "g": "série audio humoristique",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     98
+    ]
+   },
+   {
+    "n": "L'Encyclopédie du Savoir Relatif et Absolu",
+    "a": "Bernard Werber",
+    "g": "adaptation audio immersive",
+    "p": "blynd",
+    "s": "Julien",
+    "e": [
+     119
+    ]
+   },
+   {
+    "n": "Les Archives de Roshar",
+    "a": "Brandon Sanderson",
+    "g": "saga fantasy en livre audio",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     124
+    ]
+   },
+   {
+    "n": "Blacksad",
+    "g": "série audio immersive",
+    "p": "blynd",
+    "s": "Julien",
+    "e": [
+     124
+    ]
+   },
+   {
+    "n": "Ma vie sans gravité",
+    "a": "Thomas Pesquet",
+    "g": "autobiographie en livre audio",
+    "s": "Julien",
+    "e": [
+     124
+    ]
+   },
+   {
+    "n": "Les Montagnes hallucinées",
+    "a": "H. P. Lovecraft",
+    "g": "mini-série en audio spatial",
+    "p": "blynd",
+    "s": "Julien",
+    "e": [
+     131
+    ]
+   },
+   {
+    "n": "Natural Spirit",
+    "g": "manga audio, 10 épisodes et 4 heures d'écoute",
+    "p": "blynd",
+    "s": "Julien",
+    "x": "Le premier manga audio de l'éditeur, sorti le 17 mai 2024.",
+    "e": [
+     141
+    ]
+   },
+   {
+    "n": "La Brigade des Cauchemars",
+    "a": "Franck Thilliez",
+    "g": "BD audio",
+    "p": "blynd",
+    "s": "Julien",
+    "e": [
+     141
+    ]
+   },
+   {
+    "n": "Élysée",
+    "g": "série audio de science-fiction dystopique",
+    "s": "Julien",
+    "x": "Une production de la Fabrique des Parallèles.",
+    "e": [
+     166
+    ]
+   },
+   {
+    "n": "Impact Winter",
+    "g": "série audio post-apocalyptique en audio 3D",
+    "p": "Audible",
+    "s": "Julien",
+    "e": [
+     171
+    ]
+   },
+   {
+    "n": "Chaestem",
+    "a": "A. I. Zlato",
+    "g": "livre audio",
+    "s": "Carinne",
+    "x": "Ajouté par Carinne à la sélection d'été de Julien.",
+    "e": [
+     77
+    ]
+   },
+   {
+    "n": "C'est Noël tous les jours !",
+    "a": "William Dean Howells",
+    "g": "conte en audio",
+    "s": "",
+    "x": "Conte adapté d'un texte de William Dean Howells, à écouter en famille ; le sommaire de l'émission ne nomme pas le présentateur.",
+    "e": [
+     144
+    ]
+   }
+  ]
+ },
+ {
+  "id": "plateformes",
+  "titre": "Plateformes et applications citées",
+  "intro": "Les titres ci-dessus passent par ces plateformes. Nous les citons parce qu'elles ont été présentées à l'antenne, sans lien de partenariat, et sans garantie sur ce qu'elles proposeront demain.",
+  "items": [
+   {
+    "n": "Audible",
+    "x": "La plateforme de livres audio et de séries audio d'Amazon, régulièrement citée pour ses productions originales.",
+    "e": [
+     70,
+     77,
+     84,
+     94,
+     98,
+     124,
+     171
+    ]
+   },
+   {
+    "n": "blynd",
+    "x": "Éditeur lyonnais de BD audio et de séries audio immersives, adaptations et créations originales, sur les plateformes de streaming. Certaines émissions du site l'écrivent « Blind ».",
+    "e": [
+     59,
+     60,
+     80,
+     102,
+     118,
+     119,
+     124,
+     131,
+     141
+    ]
+   },
+   {
+    "n": "Sybel",
+    "x": "Une application française de fictions et de séries audio.",
+    "e": [
+     39
+    ]
+   },
+   {
+    "n": "Lizzie",
+    "x": "Une plateforme de livres audio, citée pour son édition de Dune.",
+    "e": [
+     34
+    ]
+   },
+   {
+    "n": "AudioLib",
+    "x": "La plateforme du livre audio officiel du Seigneur des Anneaux.",
+    "e": [
+     12
+    ]
+   },
+   {
+    "n": "Elevenreader",
+    "x": "Une application d'ElevenLabs testée par Sofian : elle lit à voix haute livres et documents avec des voix générées par intelligence artificielle. Ce n'est pas une bibliothèque sonore.",
+    "e": [
+     180
+    ]
+   }
+  ]
+ }
+]

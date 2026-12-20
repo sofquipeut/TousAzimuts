@@ -1,0 +1,202 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Comments from '../components/Comments.astro';
+import { withBase } from '../lib/url';
+import donnees from '../data/livres-audio.json';
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+
+type Item = {
+  n: string;
+  a?: string;
+  g?: string;
+  p?: string;
+  s?: string;
+  x?: string;
+  e: number[];
+};
+type Section = { id: string; titre: string; intro: string; items: Item[] };
+
+const sections = donnees as Section[];
+
+// Les dates viennent des pages d'émission : une seule source de vérité.
+const emissions = (await getCollection('emissions')).filter((e) => !e.data.draft);
+const dateEmission = new Map<number, Date>();
+for (const e of emissions) {
+  if (e.data.number != null) dateEmission.set(e.data.number, e.data.pubDate);
+}
+
+function dateFr(n: number): string {
+  const d = dateEmission.get(n);
+  if (!d) return '';
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+// « l'émission 77 du 14 juillet 2021 », ou seulement « l'émission 77 » si la
+// page de l'émission n'existe pas encore.
+function libelleEmission(n: number): string {
+  const d = dateFr(n);
+  return d ? `l'émission ${n} du ${d}` : `l'émission ${n}`;
+}
+
+// « de Pierre Bordage », mais « d'Antoine Daniel » : l'élision se fait ici,
+// pour que les données ne portent que le nom de l'auteur.
+function deAuteur(a: string): string {
+  return /^[aeiouyàâäéèêëîïôöûüh]/i.test(a) ? `d'${a}` : `de ${a}`;
+}
+
+const sectionTitres = sections.find((s) => s.id === 'titres')!;
+const parJulien = sectionTitres.items.filter((i) => i.s === 'Julien');
+const parAutres = sectionTitres.items.filter((i) => i.s !== 'Julien');
+
+const nbTitres = sectionTitres.items.length;
+const nbEmissions = new Set(sectionTitres.items.flatMap((i) => i.e)).size;
+---
+
+<Base
+  title="Livres audio"
+  description="Les livres audio, sagas MP3, séries audio et BD audio cités dans Tous Azimuts, avec l'émission où les retrouver, et les bibliothèques sonores accessibles aux personnes empêchées de lire."
+>
+  <article class="la">
+    <h1>Livres audio et séries audio</h1>
+
+    <p>
+      Depuis la première saison, l'émission parle de livres audio, de sagas MP3, de séries audio et de
+      BD sonores. Cette page rassemble ces titres, avec l'émission où les retrouver, et surtout les
+      bibliothèques sonores qui les prêtent aux personnes empêchées de lire.
+    </p>
+    <p>
+      Le recensement part des sommaires des émissions : un titre cité seulement à l'antenne, sans être
+      annoncé dans le sommaire, peut donc manquer. Si vous en repérez un, signalez-le en bas de page.
+    </p>
+
+    <section aria-labelledby="la-ou-ecouter">
+      <h2 id="la-ou-ecouter">Où trouver un livre audio</h2>
+      <p>{sections[0].intro}</p>
+      <ul class="la-liste">
+        {sections[0].items.map((item) => (
+          <li>
+            <p class="la-nom"><strong>{item.n}</strong></p>
+            {item.x && <p>{item.x}</p>}
+            <p class="la-emissions">
+              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+              {item.e.map((n, i) => (
+                <>
+                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                </>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="la-titres">
+      <h2 id="la-titres">Titres cités à l'antenne</h2>
+      <p>{sectionTitres.intro}</p>
+      <p class="la-compte">
+        {nbTitres} titres, cités dans {nbEmissions} émissions.
+      </p>
+
+      <h3 id="la-julien">Présentés par Julien</h3>
+      <ul class="la-liste">
+        {parJulien.map((item) => (
+          <li>
+            <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
+            {item.x && <p>{item.x}</p>}
+            <p class="la-emissions">
+              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+              {item.e.map((n, i) => (
+                <>
+                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                </>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 id="la-autres">Présentés par d'autres</h3>
+      <ul class="la-liste">
+        {parAutres.map((item) => (
+          <li>
+            <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
+            {item.x && <p>{item.x}</p>}
+            <p class="la-emissions">
+              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+              {item.e.map((n, i) => (
+                <>
+                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                </>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="la-plateformes">
+      <h2 id="la-plateformes">Plateformes et applications citées</h2>
+      <p>{sections[2].intro}</p>
+      <ul class="la-liste">
+        {sections[2].items.map((item) => (
+          <li>
+            <p class="la-nom"><strong>{item.n}</strong></p>
+            {item.x && <p>{item.x}</p>}
+            <p class="la-emissions">
+              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+              {item.e.map((n, i) => (
+                <>
+                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                </>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p>
+      Pour écouter les émissions elles-mêmes, elles sont toutes sur le site, et le
+      <a href={withBase('/podcast/')}>podcast</a> les reprend une par une. Les livres qui ne sont pas
+      encore en audio se trouvent parfois en braille ou en gros caractères : voyez la
+      <a href={withBase('/calendrier/')}>page du calendrier</a> pour les journées consacrées à la
+      lecture accessible.
+    </p>
+
+    <Comments
+      pageId="livres-audio"
+      pageUrl={canonicalUrl}
+      pageTitle="Livres audio et séries audio"
+      intro="Un titre oublié, une bibliothèque sonore à ajouter, un lien qui ne répond plus ? Dites-le nous ici, et signalez-nous aussi tout problème d'accessibilité ou de confort d'utilisation de cette page : vos commentaires sont les bienvenus !"
+    />
+  </article>
+</Base>
+
+<style>
+  .la-liste {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+  }
+  .la-liste > li {
+    border-bottom: 1px solid var(--bordure, #ddd);
+    padding: 0.8rem 0;
+  }
+  .la-nom {
+    margin: 0 0 0.3rem;
+    font-size: 1.05em;
+  }
+  .la-emissions {
+    margin: 0.4rem 0 0;
+    font-size: 0.95em;
+  }
+  .la-compte {
+    font-weight: 600;
+  }
+</style>
