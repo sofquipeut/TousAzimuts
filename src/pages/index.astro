@@ -6,6 +6,7 @@ import { tagLabel } from '../lib/tags';
 import { formatYears } from '../lib/dates';
 import JourneeDuJour from '../components/JourneeDuJour.astro';
 import youtubeVideos from '../data/youtube-videos.json';
+import musiques from '../data/musiques.json';
 
 // Encadré « journée du jour » : passer à true pour l'afficher sur l'accueil.
 const AFFICHER_JOURNEE_DU_JOUR = true;
@@ -31,6 +32,16 @@ const derniereYoutubeId =
   derniere?.data.number != null
     ? (youtubeVideos as Record<string, string>)[String(derniere.data.number)]
     : undefined;
+
+// Pauses musicales de la dernière émission, à la même source que la page dédiée :
+// musiques.json, une entrée par morceau, avec son lien YouTube quand il existe.
+const pausesDerniere =
+  derniere?.data.number != null
+    ? (musiques as { e: number; a: string; t: string; y?: string; al?: string }[]).filter(
+        (m) => m.e === derniere!.data.number
+      )
+    : [];
+const PLAYLIST_PAUSES = 'https://www.youtube.com/playlist?list=PLPFloNwNjLIE';
 
 // Les slogans sont coupés en lignes pour l'œil, mais lus d'un seul trait : le texte
 // affiché est masqué au lecteur d'écran et remplacé par la phrase entière. Une seule
@@ -74,6 +85,32 @@ const structuredData = {
             <a class="button" href={withBase(`/emissions/${derniere.slug}/`)}>Écouter l'émission</a>
           )}
         </p>
+        {pausesDerniere.length > 0 && (
+          <div class="emission-card__pauses">
+            <h4>Les pauses musicales de cette émission</h4>
+            <ul>
+              {pausesDerniere.map((m) => (
+                <li>
+                  {m.y ? (
+                    <a href={m.y} target="_blank" rel="noopener">
+                      {m.a} — {m.t}
+                      <span class="sr-only"> (écouter sur YouTube)</span>
+                    </a>
+                  ) : (
+                    <>{m.a} — {m.t}</>
+                  )}
+                  {m.al ? `, album ${m.al}` : ''}
+                </li>
+              ))}
+            </ul>
+            <p class="emission-card__pauses-lien">
+              <a href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
+                Toutes les pauses musicales, dans la playlist YouTube
+                <span class="sr-only"> (s'ouvre sur YouTube)</span>
+              </a>
+            </p>
+          </div>
+        )}
       </article>
     </section>
   )}
@@ -217,6 +254,26 @@ const structuredData = {
     }
     .accueil-partenaire {
       font-size: 1.2rem;
+    }
+    /* Pauses musicales de la dernière émission, dans sa carte : une simple liste à
+       puces, sans filet, pour ne pas concurrencer le motif orange de la page. */
+    .emission-card__pauses {
+      margin-top: 1.25rem;
+    }
+    .emission-card__pauses h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1rem;
+    }
+    .emission-card__pauses ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .emission-card__pauses li {
+      margin: 0.2rem 0;
+    }
+    .emission-card__pauses-lien {
+      margin: 0.6rem 0 0;
+      font-size: 0.95rem;
     }
   </style>
 </Base>
