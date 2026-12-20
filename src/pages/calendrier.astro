@@ -33,21 +33,26 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 <Base
   title="Calendrier"
-  description="Calendrier des journées et semaines nationales, européennes, internationales et mondiales consacrées au handicap et aux maladies abordées dans l'émission Tous Azimuts."
+  description="Calendrier des journées, semaines et mois consacrés au handicap et à la santé, et fiches sur les maladies, les examens, les métiers du soin et les pratiques, avec leurs découvreurs."
 >
   <article class="journees" data-base={import.meta.env.BASE_URL}>
     <h1>Calendrier</h1>
 
     <div class="journees-intro">
       <p>
-        Ce calendrier recense les journées et les semaines nationales, européennes, internationales
-        et mondiales consacrées au handicap, ainsi qu'aux maladies dont nous avons parlé dans
-        l'émission. Ce n'est pas une liste complète de toutes les journées de la santé : nous
-        l'enrichissons au fil des sujets abordés à l'antenne.
+        Ce calendrier rassemble les journées, les semaines et les mois consacrés au handicap et à la
+        santé. Au fil des sujets traités dans l'émission, il s'est élargi : on y trouve aussi les
+        maladies, les appareils et les examens, les métiers du soin et les pratiques, souvent
+        rattachés à la date de naissance de celui ou celle qui les a fait connaître.
+      </p>
+      <p>
+        Chaque fiche tient en un paragraphe : ce que c'est, ce que ça change, et, quand elle existe,
+        la date de la journée officielle. Ce n'est pas une liste complète des journées de la santé :
+        nous l'enrichissons au fil des sujets abordés à l'antenne.
       </p>
       <p>
         Les dates fixes se calculent chaque année. Les semaines qui changent de dates d'une année à
-        l'autre sont ajoutées quand elles sont annoncées. Si vous repérez une erreur ou une journée
+        l'autre sont ajoutées quand elles sont annoncées. Si vous repérez une erreur ou une fiche
         manquante, signalez-la par le formulaire de commentaires en bas de page.
       </p>
       <p>
@@ -82,7 +87,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
         </span>
       </p>
       <p class="journees-champ">
-        <label for="cal-q">Rechercher une journée, une semaine ou un thème</label>
+        <label for="cal-q">Rechercher une fiche, une maladie, un métier</label>
         <input id="cal-q" type="search" name="q" autocomplete="off" spellcheck="false" />
       </p>
       <p class="journees-filtres">
