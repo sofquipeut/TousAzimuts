@@ -35,6 +35,7 @@ const derniereYoutubeId =
 
 // Pauses musicales de la dernière émission, à la même source que la page dédiée :
 // musiques.json, une entrée par morceau, avec son lien YouTube quand il existe.
+const PLAYLIST_PAUSES = 'https://www.youtube.com/playlist?list=PLPFloNwNjLIE';
 const pausesDerniere =
   derniere?.data.number != null
     ? (musiques as { e: number; a: string; t: string; y?: string; al?: string }[]).filter(
@@ -184,16 +185,24 @@ const structuredData = {
             <li>
               <span class="pauses-derniere__titre">{m.a} — {m.t}{m.al ? `, album ${m.al}` : ''}</span>
               {m.y && (
-                <a class="bouton-youtube bouton-youtube--petit" href={m.y} target="_blank" rel="noopener">
-                  Écouter<span class="sr-only"> {m.a}, {m.t}, sur YouTube (s'ouvre dans un nouvel onglet)</span>
-                </a>
+                <p class="pauses-derniere__ecoute">
+                  <a class="bouton-youtube bouton-youtube--petit" href={m.y} target="_blank" rel="noopener">
+                    Écouter sur YouTube
+                    <span class="sr-only"> : {m.a}, {m.t} (s'ouvre dans un nouvel onglet)</span>
+                  </a>
+                </p>
               )}
             </li>
           ))}
         </ul>
       </div>
     )}
-    <p class="cta-center"><a class="bouton-youtube" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
+    <p class="cta-center"><a class="button" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
+    <p class="cta-center">
+      <a class="bouton-youtube" href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
+        Écouter la playlist sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
+      </a>
+    </p>
   </section>
 
   <hr />
@@ -261,13 +270,15 @@ const structuredData = {
     .pauses-derniere li {
       margin: 0.45rem 0;
     }
-    /* Le bouton « Écouter » de chaque morceau : même rouge que les boutons YouTube du
-       site, en plus petit, pour rester à côté du titre sur une seule ligne. */
+    /* Le bouton « Écouter sur YouTube » de chaque morceau : même rouge que les boutons
+       YouTube du site, en plus petit, et sur sa propre ligne sous le titre. */
+    .pauses-derniere__ecoute {
+      margin: 0.35rem 0 0;
+    }
     .bouton-youtube--petit {
       font-size: 0.85rem;
       padding: 0.35em 0.8em;
-      margin: 0 0 0 0.6em;
-      vertical-align: 0.1em;
+      margin: 0;
     }
   </style>
 </Base>
