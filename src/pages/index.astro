@@ -35,7 +35,6 @@ const derniereYoutubeId =
 
 // Pauses musicales de la dernière émission, à la même source que la page dédiée :
 // musiques.json, une entrée par morceau, avec son lien YouTube quand il existe.
-const PLAYLIST_PAUSES = 'https://www.youtube.com/playlist?list=PLPFloNwNjLIE';
 const pausesDerniere =
   derniere?.data.number != null
     ? (musiques as { e: number; a: string; t: string; y?: string; al?: string }[]).filter(
@@ -198,11 +197,6 @@ const structuredData = {
       </div>
     )}
     <p class="cta-center"><a class="button" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
-    <p class="cta-center">
-      <a class="bouton-youtube" href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
-        Écouter la playlist sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
-      </a>
-    </p>
   </section>
 
   <hr />
