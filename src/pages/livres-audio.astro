@@ -19,6 +19,8 @@ type Item = {
 type Section = { id: string; titre: string; intro: string; items: Item[] };
 
 const sections = donnees as Section[];
+const organismes = sections.find((s) => s.id === 'organismes')!;
+const selection = sections.find((s) => s.id === 'titres')!;
 
 // Les dates viennent des pages d'émission : une seule source de vérité.
 const emissions = (await getCollection('emissions')).filter((e) => !e.data.draft);
@@ -46,36 +48,36 @@ function deAuteur(a: string): string {
   return /^[aeiouyàâäéèêëîïôöûüh]/i.test(a) ? `d'${a}` : `de ${a}`;
 }
 
-const sectionTitres = sections.find((s) => s.id === 'titres')!;
-const parJulien = sectionTitres.items.filter((i) => i.s === 'Julien');
-const parAutres = sectionTitres.items.filter((i) => i.s !== 'Julien');
+const parJulien = selection.items.filter((i) => i.s === 'Julien');
+const parAutres = selection.items.filter((i) => i.s !== 'Julien');
 
-const nbTitres = sectionTitres.items.length;
-const nbEmissions = new Set(sectionTitres.items.flatMap((i) => i.e)).size;
+const nbTitres = selection.items.length;
+const nbEmissions = new Set(selection.items.flatMap((i) => i.e)).size;
 ---
 
 <Base
   title="Livres audio"
-  description="Les livres audio, sagas MP3, séries audio et BD audio cités dans Tous Azimuts, avec l'émission où les retrouver, et les bibliothèques sonores accessibles aux personnes empêchées de lire."
+  description="Les bibliothèques sonores, éditeurs et plateformes de livres audio cités dans Tous Azimuts, et notre sélection de titres, avec l'émission où retrouver chacun."
 >
   <article class="la">
     <h1>Livres audio et séries audio</h1>
 
     <p>
       Depuis la première saison, l'émission parle de livres audio, de sagas MP3, de séries audio et de
-      BD sonores. Cette page rassemble ces titres, avec l'émission où les retrouver, et surtout les
-      bibliothèques sonores qui les prêtent aux personnes empêchées de lire.
+      BD sonores. Cette page réunit d'un côté les bibliothèques sonores, les éditeurs et les
+      plateformes que nous avons cités, de l'autre les titres dont nous avons parlé, avec l'émission
+      où les retrouver.
     </p>
     <p>
       Le recensement part des sommaires des émissions : un titre cité seulement à l'antenne, sans être
       annoncé dans le sommaire, peut donc manquer. Si vous en repérez un, signalez-le en bas de page.
     </p>
 
-    <section aria-labelledby="la-ou-ecouter">
-      <h2 id="la-ou-ecouter">Où trouver un livre audio</h2>
-      <p>{sections[0].intro}</p>
+    <section aria-labelledby="la-organismes">
+      <h2 id="la-organismes">{organismes.titre}</h2>
+      <p>{organismes.intro}</p>
       <ul class="la-liste">
-        {sections[0].items.map((item) => (
+        {organismes.items.map((item) => (
           <li>
             <p class="la-nom"><strong>{item.n}</strong></p>
             {item.x && <p>{item.x}</p>}
@@ -94,11 +96,9 @@ const nbEmissions = new Set(sectionTitres.items.flatMap((i) => i.e)).size;
     </section>
 
     <section aria-labelledby="la-titres">
-      <h2 id="la-titres">Titres cités à l'antenne</h2>
-      <p>{sectionTitres.intro}</p>
-      <p class="la-compte">
-        {nbTitres} titres, cités dans {nbEmissions} émissions.
-      </p>
+      <h2 id="la-titres">{selection.titre}</h2>
+      <p>{selection.intro}</p>
+      <p class="la-compte">{nbTitres} titres, cités dans {nbEmissions} émissions.</p>
 
       <h3 id="la-julien">Présentés par Julien</h3>
       <ul class="la-liste">
@@ -139,28 +139,6 @@ const nbEmissions = new Set(sectionTitres.items.flatMap((i) => i.e)).size;
       </ul>
     </section>
 
-    <section aria-labelledby="la-plateformes">
-      <h2 id="la-plateformes">Plateformes et applications citées</h2>
-      <p>{sections[2].intro}</p>
-      <ul class="la-liste">
-        {sections[2].items.map((item) => (
-          <li>
-            <p class="la-nom"><strong>{item.n}</strong></p>
-            {item.x && <p>{item.x}</p>}
-            <p class="la-emissions">
-              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
-              {item.e.map((n, i) => (
-                <>
-                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
-                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
-                </>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <p>
       Pour écouter les émissions elles-mêmes, elles sont toutes sur le site, et le
       <a href={withBase('/podcast/')}>podcast</a> les reprend une par une. Les livres qui ne sont pas
@@ -182,18 +160,18 @@ const nbEmissions = new Set(sectionTitres.items.flatMap((i) => i.e)).size;
   .la-liste {
     list-style: none;
     padding: 0;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.75rem;
   }
   .la-liste > li {
-    border-bottom: 1px solid var(--bordure, #ddd);
-    padding: 0.8rem 0;
+    border-top: 3px solid var(--color-accent);
+    padding: 0.9rem 0 1rem;
   }
   .la-nom {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.35rem;
     font-size: 1.05em;
   }
   .la-emissions {
-    margin: 0.4rem 0 0;
+    margin: 0.45rem 0 0;
     font-size: 0.95em;
   }
   .la-compte {

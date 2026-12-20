@@ -1,8 +1,8 @@
 [
  {
-  "id": "ou-ecouter",
-  "titre": "Où trouver un livre audio",
-  "intro": "Trois bibliothèques sonores et deux dispositifs d'accès à la lecture, cités à l'antenne : c'est par là que commence presque toute découverte, quand on ne peut plus lire l'imprimé.",
+  "id": "organismes",
+  "titre": "Bibliothèques et éditeurs de livres audio",
+  "intro": "Bibliothèques sonores, éditeurs et plateformes d'écoute : ceux dont nous avons parlé à l'antenne. C'est par là que commence presque toute découverte, quand on ne peut plus lire l'imprimé.",
   "items": [
    {
     "n": "Éole, la bibliothèque sonore de l'Association Valentin Haüy",
@@ -42,12 +42,68 @@
     "e": [
      22
     ]
+   },
+   {
+    "n": "Audible",
+    "x": "La plateforme de livres audio et de séries audio d'Amazon, régulièrement citée pour ses productions originales.",
+    "e": [
+     70,
+     77,
+     84,
+     94,
+     98,
+     124,
+     171
+    ]
+   },
+   {
+    "n": "blynd",
+    "x": "Éditeur lyonnais de BD audio et de séries audio immersives, adaptations et créations originales, sur les plateformes de streaming. Certaines émissions du site l'écrivent « Blind ».",
+    "e": [
+     59,
+     60,
+     80,
+     102,
+     118,
+     119,
+     124,
+     131,
+     141
+    ]
+   },
+   {
+    "n": "Sybel",
+    "x": "Une application française de fictions et de séries audio.",
+    "e": [
+     39
+    ]
+   },
+   {
+    "n": "Lizzie",
+    "x": "Une plateforme de livres audio, citée pour son édition de Dune.",
+    "e": [
+     34
+    ]
+   },
+   {
+    "n": "AudioLib",
+    "x": "La plateforme du livre audio officiel du Seigneur des Anneaux.",
+    "e": [
+     12
+    ]
+   },
+   {
+    "n": "Elevenreader",
+    "x": "Une application d'ElevenLabs testée par Sofian : elle lit à voix haute livres et documents avec des voix générées par intelligence artificielle. Ce n'est pas une bibliothèque sonore.",
+    "e": [
+     180
+    ]
    }
   ]
  },
  {
   "id": "titres",
-  "titre": "Titres cités à l'antenne",
+  "titre": "Notre sélection de titres",
   "intro": "Livres audio, sagas MP3, séries audio, BD audio et feuilletons : les titres dont nous avons parlé, avec l'émission où les retrouver. Un même titre cité deux fois n'apparaît qu'une seule fois, avec ses deux renvois.",
   "items": [
    {
@@ -328,69 +384,6 @@
     "x": "Conte adapté d'un texte de William Dean Howells, à écouter en famille ; le sommaire de l'émission ne nomme pas le présentateur.",
     "e": [
      144
-    ]
-   }
-  ]
- },
- {
-  "id": "plateformes",
-  "titre": "Plateformes et applications citées",
-  "intro": "Les titres ci-dessus passent par ces plateformes. Nous les citons parce qu'elles ont été présentées à l'antenne, sans lien de partenariat, et sans garantie sur ce qu'elles proposeront demain.",
-  "items": [
-   {
-    "n": "Audible",
-    "x": "La plateforme de livres audio et de séries audio d'Amazon, régulièrement citée pour ses productions originales.",
-    "e": [
-     70,
-     77,
-     84,
-     94,
-     98,
-     124,
-     171
-    ]
-   },
-   {
-    "n": "blynd",
-    "x": "Éditeur lyonnais de BD audio et de séries audio immersives, adaptations et créations originales, sur les plateformes de streaming. Certaines émissions du site l'écrivent « Blind ».",
-    "e": [
-     59,
-     60,
-     80,
-     102,
-     118,
-     119,
-     124,
-     131,
-     141
-    ]
-   },
-   {
-    "n": "Sybel",
-    "x": "Une application française de fictions et de séries audio.",
-    "e": [
-     39
-    ]
-   },
-   {
-    "n": "Lizzie",
-    "x": "Une plateforme de livres audio, citée pour son édition de Dune.",
-    "e": [
-     34
-    ]
-   },
-   {
-    "n": "AudioLib",
-    "x": "La plateforme du livre audio officiel du Seigneur des Anneaux.",
-    "e": [
-     12
-    ]
-   },
-   {
-    "n": "Elevenreader",
-    "x": "Une application d'ElevenLabs testée par Sofian : elle lit à voix haute livres et documents avec des voix générées par intelligence artificielle. Ce n'est pas une bibliothèque sonore.",
-    "e": [
-     180
     ]
    }
   ]
