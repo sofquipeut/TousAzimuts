@@ -41,7 +41,6 @@ const pausesDerniere =
         (m) => m.e === derniere!.data.number
       )
     : [];
-const PLAYLIST_PAUSES = 'https://www.youtube.com/playlist?list=PLPFloNwNjLIE';
 
 // Les slogans sont coupés en lignes pour l'œil, mais lus d'un seul trait : le texte
 // affiché est masqué au lecteur d'écran et remplacé par la phrase entière. Une seule
@@ -183,26 +182,18 @@ const structuredData = {
         <ul>
           {pausesDerniere.map((m) => (
             <li>
-              {m.y ? (
-                <a href={m.y} target="_blank" rel="noopener">
-                  {m.a} — {m.t}
-                  <span class="sr-only"> (écouter sur YouTube)</span>
+              <span class="pauses-derniere__titre">{m.a} — {m.t}{m.al ? `, album ${m.al}` : ''}</span>
+              {m.y && (
+                <a class="bouton-youtube bouton-youtube--petit" href={m.y} target="_blank" rel="noopener">
+                  Écouter<span class="sr-only"> {m.a}, {m.t}, sur YouTube (s'ouvre dans un nouvel onglet)</span>
                 </a>
-              ) : (
-                <>{m.a} — {m.t}</>
               )}
-              {m.al ? `, album ${m.al}` : ''}
             </li>
           ))}
         </ul>
-        <p class="cta-center">
-          <a class="bouton-youtube" href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
-            Écouter les pauses sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
-          </a>
-        </p>
       </div>
     )}
-    <p class="cta-center"><a class="button" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
+    <p class="cta-center"><a class="bouton-youtube" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
   </section>
 
   <hr />
@@ -268,7 +259,15 @@ const structuredData = {
       padding-left: 1.2rem;
     }
     .pauses-derniere li {
-      margin: 0.2rem 0;
+      margin: 0.45rem 0;
+    }
+    /* Le bouton « Écouter » de chaque morceau : même rouge que les boutons YouTube du
+       site, en plus petit, pour rester à côté du titre sur une seule ligne. */
+    .bouton-youtube--petit {
+      font-size: 0.85rem;
+      padding: 0.35em 0.8em;
+      margin: 0 0 0 0.6em;
+      vertical-align: 0.1em;
     }
   </style>
 </Base>
