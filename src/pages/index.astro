@@ -85,32 +85,6 @@ const structuredData = {
             <a class="button" href={withBase(`/emissions/${derniere.slug}/`)}>Écouter l'émission</a>
           )}
         </p>
-        {pausesDerniere.length > 0 && (
-          <div class="emission-card__pauses">
-            <h4>Les pauses musicales de cette émission</h4>
-            <ul>
-              {pausesDerniere.map((m) => (
-                <li>
-                  {m.y ? (
-                    <a href={m.y} target="_blank" rel="noopener">
-                      {m.a} — {m.t}
-                      <span class="sr-only"> (écouter sur YouTube)</span>
-                    </a>
-                  ) : (
-                    <>{m.a} — {m.t}</>
-                  )}
-                  {m.al ? `, album ${m.al}` : ''}
-                </li>
-              ))}
-            </ul>
-            <p class="emission-card__pauses-lien">
-              <a href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
-                Toutes les pauses musicales, dans la playlist YouTube
-                <span class="sr-only"> (s'ouvre sur YouTube)</span>
-              </a>
-            </p>
-          </div>
-        )}
       </article>
     </section>
   )}
@@ -203,6 +177,31 @@ const structuredData = {
       Tous les morceaux diffusés dans l'émission, avec un lien pour les écouter et une playlist YouTube
       pour les retrouver à la suite.
     </p>
+    {pausesDerniere.length > 0 && (
+      <div class="pauses-derniere">
+        <h3>Dans la dernière émission</h3>
+        <ul>
+          {pausesDerniere.map((m) => (
+            <li>
+              {m.y ? (
+                <a href={m.y} target="_blank" rel="noopener">
+                  {m.a} — {m.t}
+                  <span class="sr-only"> (écouter sur YouTube)</span>
+                </a>
+              ) : (
+                <>{m.a} — {m.t}</>
+              )}
+              {m.al ? `, album ${m.al}` : ''}
+            </li>
+          ))}
+        </ul>
+        <p class="cta-center">
+          <a class="bouton-youtube" href={PLAYLIST_PAUSES} target="_blank" rel="noopener">
+            Écouter les pauses sur YouTube<span class="sr-only"> (s'ouvre sur YouTube)</span>
+          </a>
+        </p>
+      </div>
+    )}
     <p class="cta-center"><a class="button" href={withBase('/pauses-musicales/')}>Découvrir les pauses musicales</a></p>
   </section>
 
@@ -255,25 +254,21 @@ const structuredData = {
     .accueil-partenaire {
       font-size: 1.2rem;
     }
-    /* Pauses musicales de la dernière émission, dans sa carte : une simple liste à
-       puces, sans filet, pour ne pas concurrencer le motif orange de la page. */
-    .emission-card__pauses {
-      margin-top: 1.25rem;
+    /* Pauses de la dernière émission, dans le bloc « Pauses musicales » : une liste à
+       puces et le bouton YouTube, sans filet, pour ne pas doubler le motif orange. */
+    .pauses-derniere {
+      margin: 0 0 1rem;
     }
-    .emission-card__pauses h4 {
-      margin: 0 0 0.4rem;
-      font-size: 1rem;
+    .pauses-derniere h3 {
+      margin: 1.2rem 0 0.4rem;
+      font-size: 1.05rem;
     }
-    .emission-card__pauses ul {
-      margin: 0;
+    .pauses-derniere ul {
+      margin: 0 0 0.8rem;
       padding-left: 1.2rem;
     }
-    .emission-card__pauses li {
+    .pauses-derniere li {
       margin: 0.2rem 0;
-    }
-    .emission-card__pauses-lien {
-      margin: 0.6rem 0 0;
-      font-size: 0.95rem;
     }
   </style>
 </Base>
