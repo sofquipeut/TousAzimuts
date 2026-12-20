@@ -876,7 +876,8 @@ main > .direct-radio,
 main > .direct-radio:nth-child(odd),
 .blocs > .bloc-texte:nth-child(odd),
 .cal-liste > .journee:nth-child(odd),
-.journees-proches ul > li:nth-child(odd) {
+.journees-proches ul > li:nth-child(odd),
+.la-liste > .la-fiche:nth-child(odd) {
   border-left: 8px solid var(--color-accent);
   padding-left: 1.1rem;
 }
@@ -887,7 +888,8 @@ main > .direct-radio:nth-child(odd),
 main > .direct-radio:nth-child(even),
 .blocs > .bloc-texte:nth-child(even),
 .cal-liste > .journee:nth-child(even),
-.journees-proches ul > li:nth-child(even) {
+.journees-proches ul > li:nth-child(even),
+.la-liste > .la-fiche:nth-child(even) {
   border-right: 8px solid var(--color-accent);
   padding-right: 1.1rem;
 }

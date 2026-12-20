@@ -48,11 +48,38 @@ function deAuteur(a: string): string {
   return /^[aeiouyàâäéèêëîïôöûüh]/i.test(a) ? `d'${a}` : `de ${a}`;
 }
 
-const parJulien = selection.items.filter((i) => i.s === 'Julien');
-const parAutres = selection.items.filter((i) => i.s !== 'Julien');
+// Normalisation pour la recherche : sans accents, sans majuscules, sans ponctuation.
+function aplatir(txt: string): string {
+  return (txt || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+// Texte fouillé par le champ de recherche, calculé ici et posé en attribut :
+// nom, auteur, genre, éditeur, présentateur, précision, numéros d'émission,
+// plus les mots de la catégorie pour qu'« éditeur » ou « bibliothèque » sortent.
+function recherche(it: Item, categorie: string): string {
+  const morceaux = [it.n, it.a, it.g, it.p, it.s, it.x, categorie];
+  morceaux.push(it.e.map((n) => `emission ${n}`).join(' '));
+  return aplatir(morceaux.filter(Boolean).join(' '));
+}
+
+const CATEGORIE_ORGANISME = 'bibliotheque sonore editeur plateforme organisme livre audio';
+const CATEGORIE_TITRE = 'titre livre audio saga serie bd manga conte feuilleton';
+
+const listeOrganismes = organismes.items.map((it) => ({ ...it, rech: recherche(it, CATEGORIE_ORGANISME) }));
+const listeTitres = selection.items.map((it) => ({ ...it, rech: recherche(it, CATEGORIE_TITRE) }));
+
+const parJulien = listeTitres.filter((i) => i.s === 'Julien');
+const parAutres = listeTitres.filter((i) => i.s !== 'Julien');
 
 const nbTitres = selection.items.length;
+const nbOrganismes = organismes.items.length;
 const nbEmissions = new Set(selection.items.flatMap((i) => i.e)).size;
+const total = nbOrganismes + nbTitres;
 ---
 
 <Base
@@ -73,71 +100,114 @@ const nbEmissions = new Set(selection.items.flatMap((i) => i.e)).size;
       annoncé dans le sommaire, peut donc manquer. Si vous en repérez un, signalez-le en bas de page.
     </p>
 
-    <section aria-labelledby="la-organismes">
+    <form
+      class="la-outils"
+      role="search"
+      aria-label="Recherche dans les livres audio"
+      onsubmit="return false"
+    >
+      <p class="la-champ">
+        <label for="la-q">Rechercher une bibliothèque, un éditeur, une plateforme ou un titre</label>
+        <input
+          id="la-q"
+          type="search"
+          name="q"
+          autocomplete="off"
+          spellcheck="false"
+          aria-describedby="la-aide"
+        />
+      </p>
+      <p id="la-aide" class="la-aide">
+        La liste se réduit à mesure que vous tapez. Le nom, l'auteur, l'éditeur et le numéro
+        d'émission sont fouillés.
+      </p>
+      <p class="la-actions">
+        <button type="button" id="la-raz">Tout afficher</button>
+      </p>
+      <p class="la-saut"><a href="#la-organismes">Aller à la liste</a></p>
+    </form>
+
+    <p id="la-compteur" class="la-compteur" role="status" aria-live="polite">
+      {nbOrganismes} bibliothèques et éditeurs, {nbTitres} titres.
+    </p>
+
+    <section id="la-section-organismes" aria-labelledby="la-organismes">
       <h2 id="la-organismes">{organismes.titre}</h2>
       <p>{organismes.intro}</p>
       <ul class="la-liste">
-        {organismes.items.map((item) => (
-          <li>
+        {listeOrganismes.map((item) => (
+          <li class="la-fiche" data-recherche={item.rech}>
             <p class="la-nom"><strong>{item.n}</strong></p>
             {item.x && <p>{item.x}</p>}
-            <p class="la-emissions">
-              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
-              {item.e.map((n, i) => (
-                <>
-                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
-                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
-                </>
-              ))}
-            </p>
+            {item.e.length > 0 && (
+              <p class="la-emissions">
+                {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+                {item.e.map((n, i) => (
+                  <>
+                    {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                    <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                  </>
+                ))}
+              </p>
+            )}
           </li>
         ))}
       </ul>
     </section>
 
-    <section aria-labelledby="la-titres">
+    <section id="la-section-titres" aria-labelledby="la-titres">
       <h2 id="la-titres">{selection.titre}</h2>
       <p>{selection.intro}</p>
       <p class="la-compte">{nbTitres} titres, cités dans {nbEmissions} émissions.</p>
 
-      <h3 id="la-julien">Présentés par Julien</h3>
-      <ul class="la-liste">
-        {parJulien.map((item) => (
-          <li>
-            <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
-            {item.x && <p>{item.x}</p>}
-            <p class="la-emissions">
-              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
-              {item.e.map((n, i) => (
-                <>
-                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
-                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
-                </>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <section class="la-groupe" aria-labelledby="la-julien">
+        <h3 id="la-julien">Présentés par Julien</h3>
+        <ul class="la-liste">
+          {parJulien.map((item) => (
+            <li class="la-fiche" data-recherche={item.rech}>
+              <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
+              {item.x && <p>{item.x}</p>}
+              <p class="la-emissions">
+                {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+                {item.e.map((n, i) => (
+                  <>
+                    {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                    <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                  </>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      <h3 id="la-autres">Présentés par d'autres</h3>
-      <ul class="la-liste">
-        {parAutres.map((item) => (
-          <li>
-            <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
-            {item.x && <p>{item.x}</p>}
-            <p class="la-emissions">
-              {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
-              {item.e.map((n, i) => (
-                <>
-                  {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
-                  <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
-                </>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <section class="la-groupe" aria-labelledby="la-autres">
+        <h3 id="la-autres">Présentés par d'autres</h3>
+        <ul class="la-liste">
+          {parAutres.map((item) => (
+            <li class="la-fiche" data-recherche={item.rech}>
+              <p class="la-nom"><strong>{item.n}</strong>{item.a ? `, ${deAuteur(item.a)}` : ''}{item.g ? ` — ${item.g}` : ''}{item.p ? `, chez ${item.p}` : ''}</p>
+              {item.x && <p>{item.x}</p>}
+              <p class="la-emissions">
+                {item.e.length > 1 ? 'Les émissions qui en parlent : ' : "L'émission qui en parle : "}
+                {item.e.map((n, i) => (
+                  <>
+                    {i > 0 && (i === item.e.length - 1 ? ' et ' : ', ')}
+                    <a href={withBase(`/emissions/emission-${n}/`)}>{libelleEmission(n)}</a>{i === item.e.length - 1 ? '.' : ''}
+                  </>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
     </section>
+
+    <p class="la-aucun" id="la-aucun-general" hidden>
+      Aucune fiche ne correspond à cette recherche. Essayez un autre mot, ou effacez avec le bouton
+      « Tout afficher ».
+    </p>
 
     <p>
       Pour écouter les émissions elles-mêmes, elles sont toutes sur le site, et le
@@ -156,25 +226,104 @@ const nbEmissions = new Set(selection.items.flatMap((i) => i.e)).size;
   </article>
 </Base>
 
+<script>
+  const champ = document.getElementById('la-q') as HTMLInputElement | null;
+  const raz = document.getElementById('la-raz') as HTMLButtonElement | null;
+  const compteur = document.getElementById('la-compteur') as HTMLElement | null;
+  const aucun = document.getElementById('la-aucun-general') as HTMLElement | null;
+  const sectionOrganismes = document.getElementById('la-section-organismes');
+  const sectionTitres = document.getElementById('la-section-titres');
+  const groupes = Array.from(document.querySelectorAll('.la-groupe')) as HTMLElement[];
+  const fiches = Array.from(document.querySelectorAll('.la-fiche')) as HTMLElement[];
+
+  if (champ && compteur) {
+    const total = fiches.length;
+    const texteInitial = compteur.textContent || '';
+    let minuteur: ReturnType<typeof setTimeout>;
+
+    // Même normalisation que dans le frontmatter : sans accents, sans ponctuation.
+    function aplatir(txt: string): string {
+      return txt
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+    }
+
+    function visiblesDans(racine: Element | null): number {
+      if (!racine) return 0;
+      return Array.from(racine.querySelectorAll('.la-fiche')).filter((f) => !(f as HTMLElement).hidden).length;
+    }
+
+    function appliquer() {
+      const mots = aplatir(champ!.value).split(' ').filter(Boolean);
+      let visibles = 0;
+      for (const f of fiches) {
+        const texte = f.dataset.recherche || '';
+        // Tous les mots doivent être présents : « blynd blackwater » marche.
+        const ok = mots.every((m) => texte.includes(m));
+        f.hidden = !ok;
+        if (ok) visibles++;
+      }
+
+      // Un groupe de titres dont plus aucune fiche ne sort disparaît, titre compris.
+      for (const g of groupes) g.hidden = visiblesDans(g) === 0;
+
+      if (sectionOrganismes) sectionOrganismes.hidden = visiblesDans(sectionOrganismes) === 0;
+      if (sectionTitres) sectionTitres.hidden = visiblesDans(sectionTitres) === 0;
+      if (aucun) aucun.hidden = visibles !== 0;
+
+      const texte =
+        visibles === total
+          ? texteInitial
+          : `${visibles} fiche${visibles > 1 ? 's' : ''} sur ${total} affichée${visibles > 1 ? 's' : ''}.`;
+      // Annonce différée : le lecteur d'écran ne lit que le résultat final de la frappe.
+      clearTimeout(minuteur);
+      minuteur = setTimeout(() => {
+        compteur.textContent = texte;
+      }, 600);
+    }
+
+    champ.addEventListener('input', appliquer);
+    raz?.addEventListener('click', () => {
+      champ.value = '';
+      appliquer();
+      champ.focus();
+    });
+  }
+</script>
+
 <style>
-  .la-liste {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.75rem;
+  .la { max-width: 60rem; }
+  .la-outils { margin: 2rem 0 1rem; }
+  .la-champ label { display: block; font-weight: bold; margin-bottom: 0.3em; }
+  .la-champ input {
+    width: 100%;
+    max-width: 32rem;
+    padding: 0.5em;
+    font-size: 1.1em;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
   }
-  .la-liste > li {
-    border-top: 3px solid var(--color-accent);
-    padding: 0.9rem 0 1rem;
+  .la-aide { font-size: 0.9em; margin: 0.4em 0 1em; }
+  .la-actions button {
+    padding: 0.5em 1em;
+    font-size: 1em;
+    cursor: pointer;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
   }
-  .la-nom {
-    margin: 0 0 0.35rem;
-    font-size: 1.05em;
-  }
-  .la-emissions {
-    margin: 0.45rem 0 0;
-    font-size: 0.95em;
-  }
-  .la-compte {
-    font-weight: 600;
-  }
+  .la-saut { margin: 0.8em 0 0; }
+  .la-compteur { font-weight: bold; margin: 1.5em 0 1em; }
+  .la-liste { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .la-fiche { padding-top: 0.6rem; padding-bottom: 0.9rem; }
+  .la-nom { margin: 0 0 0.35rem; font-size: 1.05em; }
+  .la-emissions { margin: 0.45rem 0 0; font-size: 0.95em; }
+  .la-compte { font-weight: 600; }
+  .la-aucun { font-weight: bold; margin: 1.2em 0; }
 </style>
