@@ -50,7 +50,7 @@ const structuredData = {
 
   <p><a href={withBase(`/${saison.slug}/`)}>← Saison {saison.data.number} ({formatYears(saison.data.years)})</a></p>
 
-  <div data-pagefind-body>
+  <div data-pagefind-body data-pagefind-filter="rubrique:les émissions">
     <h1>{emission.data.title}</h1>
 
     {emission.data.tags.length > 0 && (

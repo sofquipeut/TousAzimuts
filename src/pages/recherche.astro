@@ -3,15 +3,16 @@ import Base from '../layouts/Base.astro';
 import { COMMENTS_API_BASE } from '../lib/comments';
 ---
 
-<Base title="Recherche" description="Rechercher dans les émissions de Tous Azimuts.">
+<Base title="Recherche" description="Rechercher dans les émissions et les pages dédiées de Tous Azimuts.">
   <h1>Rechercher</h1>
-  <p>Utilisez le champ de recherche en haut de page pour chercher un mot-clé, un sujet ou un nom dans toutes les émissions du site.</p>
+  <p>
+    Utilisez le champ de recherche en haut de page pour chercher un mot-clé, un sujet ou un nom dans les
+    émissions du site, dans ses pages dédiées (carnet d'adresses, calendrier des journées, pauses
+    musicales, livres audio) et dans les commentaires.
+  </p>
 
-  <section aria-labelledby="results-emissions-heading">
-    <h2 id="results-emissions-heading">Résultats dans les émissions</h2>
-    <p id="search-status" role="status" aria-live="polite"></p>
-    <ul id="search-results" class="emission-list"></ul>
-  </section>
+  <p id="search-status" role="status" aria-live="polite"></p>
+  <div id="search-results"></div>
 
   {COMMENTS_API_BASE && (
     <section aria-labelledby="results-comments-heading">
@@ -24,6 +25,11 @@ import { COMMENTS_API_BASE } from '../lib/comments';
   <script>
     import { COMMENTS_API_BASE } from '../lib/comments';
     import { renderCommentBody } from '../lib/comment-links';
+
+    // Les blocs de résultats ne sont pas écrits ici : chaque page dédiée porte
+    // data-pagefind-filter="rubrique:<libellé>" et la liste des rubriques est lue
+    // dans l'index. Une page dédiée ajoutée au site apparaît donc d'elle-même,
+    // sans revenir modifier ce fichier.
 
     function init() {
       const status = document.getElementById('search-status')!;
@@ -44,6 +50,53 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         return pagefindPromise;
       }
 
+      function adresse(url: string) {
+        return url.indexOf(base) === 0 ? url : base.slice(0, -1) + url;
+      }
+
+      // Les émissions d'abord, puis les pages dédiées par ordre alphabétique.
+      function rang(nom: string) {
+        return nom === 'les émissions' ? '0' : '1' + nom;
+      }
+
+      function identifiant(nom: string) {
+        return 'resultats-' + nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      }
+
+      // Un bloc de résultats : un titre qui porte le compte, puis la liste.
+      function bloc(nom: string, total: number, items: any[]) {
+        const id = identifiant(nom);
+        const section = document.createElement('section');
+        section.setAttribute('aria-labelledby', id);
+
+        const h2 = document.createElement('h2');
+        h2.id = id;
+        h2.textContent = 'Résultats dans ' + nom + ' (' + total + ')';
+        section.appendChild(h2);
+
+        if (items.length > 0) {
+          const ul = document.createElement('ul');
+          ul.className = 'emission-list';
+          items.forEach((data: any) => {
+            const li = document.createElement('li');
+            li.className = 'emission-card';
+            const a = document.createElement('a');
+            a.href = adresse(data.url);
+            a.textContent = (data.meta && data.meta.title) ? data.meta.title : data.url;
+            const h3 = document.createElement('h3');
+            h3.appendChild(a);
+            li.appendChild(h3);
+            const excerpt = document.createElement('p');
+            excerpt.innerHTML = data.excerpt;
+            li.appendChild(excerpt);
+            ul.appendChild(li);
+          });
+          section.appendChild(ul);
+        }
+
+        return section;
+      }
+
       function runSearch(query: string) {
         results.innerHTML = '';
         if (!query) {
@@ -53,29 +106,33 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         status.textContent = 'Recherche en cours…';
         loadPagefind()
           .then((pf) => pf.search(query))
-          .then((search) => {
-            if (!search.results.length) {
+          .then((search: any) => {
+            const total = search.results.length;
+            if (!total) {
               status.textContent = 'Aucun résultat pour « ' + query + ' ».';
               return;
             }
-            status.textContent = search.results.length + ' résultat(s) pour « ' + query + ' ».';
-            return Promise.all(search.results.map((r: any) => r.data())).then((dataList) => {
-              dataList.forEach((data: any) => {
-                const li = document.createElement('li');
-                li.className = 'emission-card';
-                const a = document.createElement('a');
-                const url = data.url.indexOf(base) === 0 ? data.url : base.slice(0, -1) + data.url;
-                a.href = url;
-                a.textContent = (data.meta && data.meta.title) ? data.meta.title : data.url;
-                const h3 = document.createElement('h3');
-                h3.appendChild(a);
-                li.appendChild(h3);
-                const excerpt = document.createElement('p');
-                excerpt.innerHTML = data.excerpt;
-                li.appendChild(excerpt);
-                results.appendChild(li);
+            // La liste des rubriques vient de l'index, pas de ce fichier.
+            return pf
+              .filters()
+              .then((dispo: any) => {
+                const noms = Object.keys((dispo && dispo.rubrique) || {}).sort((a, b) => rang(a).localeCompare(rang(b), 'fr'));
+                return Promise.all(
+                  noms.map((nom) =>
+                    pf
+                      .search(query, { filters: { rubrique: nom } })
+                      .then((s: any) => Promise.all(s.results.map((r: any) => r.data())))
+                      .then((items: any[]) => ({ nom, total: items.length, items }))
+                  )
+                );
+              })
+              .then((blocs: any[]) => {
+                const pleins = blocs.filter((b) => b.items.length > 0);
+                results.replaceChildren(...pleins.map((b) => bloc(b.nom, b.total, b.items)));
+                const libelles = pleins.length > 1 ? ' dans ' + pleins.length + ' rubriques' : '';
+                status.textContent =
+                  total + ' résultat' + (total > 1 ? 's' : '') + libelles + ' pour « ' + query + ' ».';
               });
-            });
           })
           .catch((err) => {
             status.textContent = 'Erreur pendant la recherche : ' + err.message;
@@ -98,10 +155,10 @@ import { COMMENTS_API_BASE } from '../lib/comments';
           .then((res) => res.json())
           .then((comments: Array<{ page_url: string; page_title: string; author_name: string; body: string }>) => {
             if (!comments || comments.length === 0) {
-              commentsStatus.textContent = 'Aucun résultat pour « ' + query + ' ».';
+              commentsStatus.textContent = 'Aucun résultat pour « ' + query + ' » dans les commentaires.';
               return;
             }
-            commentsStatus.textContent = comments.length + ' résultat(s) pour « ' + query + ' ».';
+            commentsStatus.textContent = comments.length + ' résultat(s) pour « ' + query + ' » dans les commentaires.';
             comments.forEach((c) => {
               const li = document.createElement('li');
               li.className = 'emission-card';
