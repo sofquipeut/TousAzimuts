@@ -182,14 +182,12 @@ const structuredData = {
         <ul>
           {pausesDerniere.map((m) => (
             <li>
-              <span class="pauses-derniere__titre">{m.a} — {m.t}{m.al ? `, album ${m.al}` : ''}</span>
-              {m.y && (
-                <p class="pauses-derniere__ecoute">
-                  <a class="bouton-youtube bouton-youtube--petit" href={m.y} target="_blank" rel="noopener">
-                    Écouter sur YouTube
-                    <span class="sr-only"> : {m.a}, {m.t} (s'ouvre dans un nouvel onglet)</span>
-                  </a>
-                </p>
+              {m.y ? (
+                <a class="bouton-youtube bouton-youtube--petit" href={m.y} target="_blank" rel="noopener">
+                  Écouter {m.a}, {m.t}{m.al ? ` (album ${m.al})` : ''} sur YouTube
+                </a>
+              ) : (
+                <span class="pauses-derniere__titre">{m.a} — {m.t}{m.al ? `, album ${m.al}` : ''}</span>
               )}
             </li>
           ))}
@@ -264,11 +262,8 @@ const structuredData = {
     .pauses-derniere li {
       margin: 0.45rem 0;
     }
-    /* Le bouton « Écouter sur YouTube » de chaque morceau : même rouge que les boutons
-       YouTube du site, en plus petit, et sur sa propre ligne sous le titre. */
-    .pauses-derniere__ecoute {
-      margin: 0.35rem 0 0;
-    }
+    /* Chaque morceau tient sur une ligne : le bouton rouge « Écouter … sur YouTube »
+       porte lui-même l'artiste et le titre, plus de ligne de titre au-dessus. */
     .bouton-youtube--petit {
       font-size: 0.85rem;
       padding: 0.35em 0.8em;
