@@ -35,7 +35,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   title="Calendrier"
   description="Calendrier des journées, semaines et mois consacrés au handicap et à la santé, et fiches sur les maladies, les examens, les métiers du soin et les pratiques, avec leurs découvreurs."
 >
-  <article class="journees" data-base={import.meta.env.BASE_URL}>
+  <article
+    class="journees"
+    data-base={import.meta.env.BASE_URL}
+    data-pagefind-body
+    data-pagefind-filter="rubrique:le calendrier des journées"
+  >
     <h1>Calendrier</h1>
 
     <div class="journees-intro">
