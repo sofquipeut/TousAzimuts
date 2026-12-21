@@ -63,9 +63,21 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         return 'resultats-' + nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
       }
 
+      // Libellé du lien de chaque carte : le nom de la page pour une page dédiée,
+      // le numéro de l'émission pour une émission.
+      function libelleLien(nom: string, data: any) {
+        const titre = (data.meta && data.meta.title) || '';
+        if (nom === 'les émissions') {
+          const numero = titre.match(/^(?:Émission\s+)?(\d+)/i);
+          if (numero) return "Ouvrir l'émission " + numero[1];
+          if (titre) return 'Ouvrir ' + titre;
+        }
+        return 'Ouvrir ' + nom;
+      }
+
       // Un bloc de résultats : un titre qui porte le compte, puis la liste.
-      // Les pages dédiées ne rendent pas de titre de carte (il répéterait celui du
-      // bloc) : leur extrait est suivi du lien qui mène à la page.
+      // Aucune carte ne porte de titre de niveau 3 (il répéterait celui du bloc ou
+      // ferait doublon avec le titre de la page) : l'extrait, puis le lien.
       function bloc(nom: string, total: number, items: any[]) {
         const id = identifiant(nom);
         const section = document.createElement('section');
@@ -79,27 +91,18 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         if (items.length > 0) {
           const ul = document.createElement('ul');
           ul.className = 'emission-list';
-          const avecTitre = nom === 'les émissions';
           items.forEach((data: any) => {
             const li = document.createElement('li');
             li.className = 'emission-card';
-            const lien = document.createElement('a');
-            lien.href = adresse(data.url);
-            if (avecTitre) {
-              lien.textContent = (data.meta && data.meta.title) ? data.meta.title : data.url;
-              const h3 = document.createElement('h3');
-              h3.appendChild(lien);
-              li.appendChild(h3);
-            }
             const excerpt = document.createElement('p');
             excerpt.innerHTML = data.excerpt;
             li.appendChild(excerpt);
-            if (!avecTitre) {
-              lien.textContent = 'Ouvrir ' + nom;
-              const suite = document.createElement('p');
-              suite.appendChild(lien);
-              li.appendChild(suite);
-            }
+            const lien = document.createElement('a');
+            lien.href = adresse(data.url);
+            lien.textContent = libelleLien(nom, data);
+            const suite = document.createElement('p');
+            suite.appendChild(lien);
+            li.appendChild(suite);
             ul.appendChild(li);
           });
           section.appendChild(ul);
