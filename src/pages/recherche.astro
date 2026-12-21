@@ -105,34 +105,38 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         }
         status.textContent = 'Recherche en cours…';
         loadPagefind()
-          .then((pf) => pf.search(query))
-          .then((search: any) => {
-            const total = search.results.length;
-            if (!total) {
-              status.textContent = 'Aucun résultat pour « ' + query + ' ».';
-              return;
-            }
-            // La liste des rubriques vient de l'index, pas de ce fichier.
-            return pf
-              .filters()
-              .then((dispo: any) => {
-                const noms = Object.keys((dispo && dispo.rubrique) || {}).sort((a, b) => rang(a).localeCompare(rang(b), 'fr'));
-                return Promise.all(
-                  noms.map((nom) =>
-                    pf
-                      .search(query, { filters: { rubrique: nom } })
-                      .then((s: any) => Promise.all(s.results.map((r: any) => r.data())))
-                      .then((items: any[]) => ({ nom, total: items.length, items }))
-                  )
-                );
-              })
-              .then((blocs: any[]) => {
-                const pleins = blocs.filter((b) => b.items.length > 0);
-                results.replaceChildren(...pleins.map((b) => bloc(b.nom, b.total, b.items)));
-                const libelles = pleins.length > 1 ? ' dans ' + pleins.length + ' rubriques' : '';
-                status.textContent =
-                  total + ' résultat' + (total > 1 ? 's' : '') + libelles + ' pour « ' + query + ' ».';
-              });
+          .then((pf) => {
+            const search = pf.search(query);
+            return search.then((globale: any) => {
+              const total = globale.results.length;
+              if (!total) {
+                status.textContent = 'Aucun résultat pour « ' + query + ' ».';
+                return;
+              }
+              // La liste des rubriques vient de l'index, pas de ce fichier.
+              return pf
+                .filters()
+                .then((dispo: any) => {
+                  const noms = Object.keys((dispo && dispo.rubrique) || {}).sort((a, b) =>
+                    rang(a).localeCompare(rang(b), 'fr')
+                  );
+                  return Promise.all(
+                    noms.map((nom) =>
+                      pf
+                        .search(query, { filters: { rubrique: nom } })
+                        .then((s: any) => Promise.all(s.results.map((r: any) => r.data())))
+                        .then((items: any[]) => ({ nom, total: items.length, items }))
+                    )
+                  );
+                })
+                .then((blocs: any[]) => {
+                  const pleins = blocs.filter((b) => b.items.length > 0);
+                  results.replaceChildren(...pleins.map((b) => bloc(b.nom, b.total, b.items)));
+                  const libelles = pleins.length > 1 ? ' dans ' + pleins.length + ' rubriques' : '';
+                  status.textContent =
+                    total + ' résultat' + (total > 1 ? 's' : '') + libelles + ' pour « ' + query + ' ».';
+                });
+            });
           })
           .catch((err) => {
             status.textContent = 'Erreur pendant la recherche : ' + err.message;
