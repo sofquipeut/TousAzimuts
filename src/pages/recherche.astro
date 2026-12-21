@@ -64,6 +64,8 @@ import { COMMENTS_API_BASE } from '../lib/comments';
       }
 
       // Un bloc de résultats : un titre qui porte le compte, puis la liste.
+      // Les pages dédiées ne rendent pas de titre de carte (il répéterait celui du
+      // bloc) : leur extrait est suivi du lien qui mène à la page.
       function bloc(nom: string, total: number, items: any[]) {
         const id = identifiant(nom);
         const section = document.createElement('section');
@@ -77,18 +79,27 @@ import { COMMENTS_API_BASE } from '../lib/comments';
         if (items.length > 0) {
           const ul = document.createElement('ul');
           ul.className = 'emission-list';
+          const avecTitre = nom === 'les émissions';
           items.forEach((data: any) => {
             const li = document.createElement('li');
             li.className = 'emission-card';
-            const a = document.createElement('a');
-            a.href = adresse(data.url);
-            a.textContent = (data.meta && data.meta.title) ? data.meta.title : data.url;
-            const h3 = document.createElement('h3');
-            h3.appendChild(a);
-            li.appendChild(h3);
+            const lien = document.createElement('a');
+            lien.href = adresse(data.url);
+            if (avecTitre) {
+              lien.textContent = (data.meta && data.meta.title) ? data.meta.title : data.url;
+              const h3 = document.createElement('h3');
+              h3.appendChild(lien);
+              li.appendChild(h3);
+            }
             const excerpt = document.createElement('p');
             excerpt.innerHTML = data.excerpt;
             li.appendChild(excerpt);
+            if (!avecTitre) {
+              lien.textContent = 'Ouvrir ' + nom;
+              const suite = document.createElement('p');
+              suite.appendChild(lien);
+              li.appendChild(suite);
+            }
             ul.appendChild(li);
           });
           section.appendChild(ul);

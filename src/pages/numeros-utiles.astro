@@ -10,7 +10,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
   title="Numéros utiles"
   description="Les numéros à joindre rapidement en France : urgences, prévention du suicide, violences faites aux femmes, enfance en danger, aide aux victimes, maltraitance."
 >
-  <h1>Numéros utiles</h1>
+  <div data-pagefind-body data-pagefind-filter="rubrique:les numéros utiles">
+    <h1>Numéros utiles</h1>
 
   <p>
     Cette page réunit les numéros à joindre vite, en cas d'urgence ou de détresse. Ils sont
@@ -93,6 +94,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
     <a href={withBase('/contact/')}>page de contact</a>, ou retrouvez les associations du monde du
     handicap dans le <a href={withBase('/carnet-adresses/')}>carnet d'adresses</a>.
   </p>
+  </div>
 
   <Comments
     pageId="numeros-utiles"
