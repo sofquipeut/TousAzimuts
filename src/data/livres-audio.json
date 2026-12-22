@@ -79,8 +79,7 @@
      94,
      98,
      124,
-     171,
-     181
+     171
     ]
    },
    {
@@ -113,11 +112,10 @@
     ]
    },
    {
-    "n": "AudioLib",
-    "x": "La plateforme du livre audio officiel du Seigneur des Anneaux.",
+    "n": "Audiolib",
+    "x": "L'éditeur de livres audio à l'origine des BD audio Astérix et du Seigneur des Anneaux.",
     "e": [
-     12,
-     181
+     12
     ]
    },
    {
@@ -125,13 +123,6 @@
     "x": "Une application d'ElevenLabs testée par Sofian : elle lit à voix haute livres et documents avec des voix générées par intelligence artificielle. Ce n'est pas une bibliothèque sonore.",
     "e": [
      180
-    ]
-   },
-   {
-    "n": "Gallimard Jeunesse, la collection Écoutez lire",
-    "x": "Les livres audio de Gallimard Jeunesse, édités sous la marque Écoutez lire. Une partie de la collection existe aussi en CD, ce qui en fait des cadeaux possibles pour qui n'écoute pas sur une plateforme.",
-    "e": [
-     181
     ]
    }
   ]
@@ -422,61 +413,6 @@
     "e": [
      144
     ]
-   },
-   {
-    "n": "Brutus, le chien qui donne de l'espoir",
-    "a": "Agnieszka Anna Rodzik",
-    "g": "conte",
-    "p": "autoédition",
-    "s": "Sofian",
-    "e": [
-     181
-    ],
-    "x": "Inspiré du chien de l'autrice, devenu handicapé moteur après une hernie discale : un chiot né d'un œuf cosmique apprend à vivre avec un chariot à roulettes, et redonne le sourire aux enfants qui se reconnaissent en lui. Disponible en papier, en PDF et en e-pub."
-   },
-   {
-    "n": "Le Petit Nicolas, c'est Noël",
-    "a": "René Goscinny et Jean-Jacques Sempé",
-    "g": "recueil de nouvelles jeunesse",
-    "p": "Gallimard Jeunesse",
-    "s": "Julien",
-    "e": [
-     181
-    ],
-    "x": "Une quinzaine d'histoires d'époque, dont les deux premières autour de Noël : la lettre au Père Noël, puis l'installation des décorations à la dernière minute. Existe en livre audio et en CD."
-   },
-   {
-    "n": "Astérix et les Goths, suivi d'Astérix et les Bretons",
-    "a": "René Goscinny et Albert Uderzo",
-    "g": "BD audio",
-    "p": "Audiolib",
-    "s": "Julien",
-    "e": [
-     181
-    ],
-    "x": "Les adaptations radiophoniques d'Audiolib, à plusieurs comédiens, avec Dominique Pinon et Guillaume Briat : deux albums en un seul volume, une façon de retrouver Astérix sans passer par les dessins animés."
-   },
-   {
-    "n": "Roman de l'Avent : Un Noël sur la Lune",
-    "a": "Mathias Malzieu",
-    "g": "roman jeunesse",
-    "p": "Auzou",
-    "s": "Julien",
-    "e": [
-     181
-    ],
-    "x": "Vingt-quatre chapitres, un par soir de décembre : en 1900, un enfant et son père inventeur partent vers la Lune dans un canon-fusée. Lu par l'auteur, avec ses propres musiques, et disponible seulement en téléchargement."
-   },
-   {
-    "n": "Les Schtroumpfs, adaptations audio",
-    "a": "Peyo",
-    "g": "BD audio",
-    "p": "",
-    "s": "Carinne",
-    "e": [
-     181
-    ],
-    "x": "Les adaptations audio des Schtroumpfs d'après Peyo, disponibles sur Audible dans une longue série d'albums, du Bébé Schtroumpf aux Schtroumpfs Olympiques. Carinne les écoute et les conseille pour un cadeau."
    }
   ]
  }
