@@ -94,5 +94,55 @@ const estPagePodcast = /^\/podcast\/(index\.html)?$/.test(Astro.url.pathname);
     </div>
     <Footer />
     <VisitTracker />
+    <script is:inline>
+      (function () {
+        function appliquerPolitiqueLiens(racine) {
+          var liens = [];
+          if (racine.nodeType === 1 && racine.matches('a[href]')) {
+            liens.push(racine);
+          }
+          if (racine.querySelectorAll) {
+            liens = liens.concat(Array.prototype.slice.call(racine.querySelectorAll('a[href]')));
+          }
+          liens.forEach(function (lien) {
+            var href = lien.getAttribute('href') || '';
+            var exception = lien.getAttribute('data-nouvel-onglet') === 'true';
+            if (href.charAt(0) === '#' || /^(?:tel|mailto):/i.test(href)) {
+              lien.removeAttribute('target');
+              return;
+            }
+
+            var url;
+            try {
+              url = new URL(lien.href, window.location.href);
+            } catch (e) {
+              return;
+            }
+            var externe = /^https?:$/.test(url.protocol) &&
+              url.hostname.replace(/^www\./, '') !== window.location.hostname.replace(/^www\./, '');
+            if (externe || exception) {
+              lien.setAttribute('target', '_blank');
+              var rel = (lien.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+              if (rel.indexOf('noopener') === -1) rel.push('noopener');
+              if (rel.indexOf('noreferrer') === -1) rel.push('noreferrer');
+              lien.setAttribute('rel', rel.join(' '));
+            } else {
+              lien.removeAttribute('target');
+            }
+          });
+        }
+
+        appliquerPolitiqueLiens(document);
+
+        var observateur = new MutationObserver(function (mutations) {
+          mutations.forEach(function (mutation) {
+            Array.prototype.forEach.call(mutation.addedNodes, function (noeud) {
+              if (noeud.nodeType === 1) appliquerPolitiqueLiens(noeud);
+            });
+          });
+        });
+        observateur.observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
   </body>
 </html>

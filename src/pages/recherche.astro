@@ -100,6 +100,9 @@ import { COMMENTS_API_BASE } from '../lib/comments';
             const lien = document.createElement('a');
             lien.href = adresse(data.url);
             lien.textContent = libelleLien(nom, data);
+            if (nom === 'les émissions') {
+              lien.dataset.nouvelOnglet = 'true';
+            }
             const suite = document.createElement('p');
             suite.appendChild(lien);
             li.appendChild(suite);
@@ -183,6 +186,14 @@ import { COMMENTS_API_BASE } from '../lib/comments';
               const a = document.createElement('a');
               a.href = c.page_url;
               a.textContent = c.page_title || c.page_url;
+              try {
+                const url = new URL(c.page_url, window.location.href);
+                const hote = url.hostname.replace(/^www\./, '');
+                const hoteSite = window.location.hostname.replace(/^www\./, '');
+                if (hote === hoteSite && /^\/emissions\/emission-\d+\/?$/.test(url.pathname)) {
+                  a.dataset.nouvelOnglet = 'true';
+                }
+              } catch {}
               const h3 = document.createElement('h3');
               h3.appendChild(a);
               li.appendChild(h3);
