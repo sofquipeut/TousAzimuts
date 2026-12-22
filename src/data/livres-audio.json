@@ -79,7 +79,8 @@
      94,
      98,
      124,
-     171
+     171,
+     181
     ]
    },
    {
@@ -115,7 +116,15 @@
     "n": "Audiolib",
     "x": "L'éditeur de livres audio à l'origine des BD audio Astérix et du Seigneur des Anneaux.",
     "e": [
-     12
+     12,
+     181
+    ]
+   },
+   {
+    "n": "Bookelis",
+    "x": "La plateforme d'autoédition qui propose Brutus en versions papier et numérique.",
+    "e": [
+     181
     ]
    },
    {
@@ -123,6 +132,13 @@
     "x": "Une application d'ElevenLabs testée par Sofian : elle lit à voix haute livres et documents avec des voix générées par intelligence artificielle. Ce n'est pas une bibliothèque sonore.",
     "e": [
      180
+    ]
+   },
+   {
+    "n": "Gallimard Jeunesse, la collection Écoutez lire",
+    "x": "Les livres audio de Gallimard Jeunesse, édités sous la marque Écoutez lire. Une partie de la collection existe aussi en CD, ce qui en fait des cadeaux possibles pour qui n'écoute pas sur une plateforme.",
+    "e": [
+     181
     ]
    }
   ]
@@ -413,6 +429,61 @@
     "e": [
      144
     ]
+   },
+   {
+    "n": "Brutus, le chien qui donne de l'espoir",
+    "a": "Agnieszka Anna Rodzik",
+    "g": "conte",
+    "p": "autoédition",
+    "s": "Sofian",
+    "e": [
+     181
+    ],
+    "x": "Inspiré de l'histoire du chien de l'autrice, devenu handicapé moteur après une hernie discale : il apprend à vivre avec un chariot à roulettes et redonne le sourire aux enfants qui se reconnaissent en lui. Disponible en broché et au format électronique."
+   },
+   {
+    "n": "Le Petit Nicolas, c'est Noël !",
+    "a": "René Goscinny et Jean-Jacques Sempé",
+    "g": "recueil de nouvelles jeunesse",
+    "p": "Gallimard Jeunesse Audio",
+    "s": "Julien",
+    "e": [
+     181
+    ],
+    "x": "Les aventures de Noël du Petit Nicolas, lues par Benjamin Lavernhe pour Gallimard Jeunesse Audio."
+   },
+   {
+    "n": "Astérix et les Goths suivi d'Astérix chez les Bretons",
+    "a": "René Goscinny et Albert Uderzo",
+    "g": "BD audio",
+    "p": "Audiolib",
+    "s": "Julien",
+    "e": [
+     181
+    ],
+    "x": "Deux albums réunis dans une même adaptation audio d'Audiolib."
+   },
+   {
+    "n": "Roman de l'Avent : Un Noël sur la Lune",
+    "a": "Mathias Malzieu",
+    "g": "roman jeunesse",
+    "p": "Auzou",
+    "s": "Julien",
+    "e": [
+     181
+    ],
+    "x": "Un Noël sur la Lune de Mathias Malzieu, lu par l'auteur, avec musiques et chants."
+   },
+   {
+    "n": "Les Schtroumpfs - Histoires de 3 minutes",
+    "a": "Peyo et Aurélie Dupont",
+    "g": "BD audio",
+    "p": "SAGA Egmont",
+    "s": "Carinne",
+    "e": [
+     181
+    ],
+    "x": "Six histoires lues par Claude Roberval, conseillées par Carinne."
    }
   ]
  }
