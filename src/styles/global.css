@@ -1298,6 +1298,7 @@ iframe {
    les autres boutons, en plus petit pour ne pas écraser le résumé. */
 .emission-card__transcription {
   margin: 0.6rem 0 0;
+  text-align: right;
 }
 
 .emission-card__transcription .button {
