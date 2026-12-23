@@ -25,4 +25,15 @@ const emissions = defineCollection({
   }),
 });
 
-export const collections = { saisons, emissions };
+const transcriptions = defineCollection({
+  type: 'content',
+  schema: z.object({
+    number: z.number(),
+    title: z.string(),
+    pubDate: z.date(),
+    duree: z.string().optional(),
+    statut: z.enum(['relecture', 'relue', 'validée']).default('relecture'),
+  }),
+});
+
+export const collections = { saisons, emissions, transcriptions };

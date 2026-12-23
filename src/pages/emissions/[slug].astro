@@ -16,6 +16,10 @@ export async function getStaticPaths() {
 }
 
 const { emission } = Astro.props;
+const transcriptions = await getCollection('transcriptions');
+const transcription = emission.data.number
+  ? transcriptions.find((t) => t.data.number === emission.data.number)
+  : undefined;
 const saison = await getEntry(emission.data.season);
 const { Content } = await emission.render();
 const formattedDate = emission.data.pubDate.toLocaleDateString('fr-FR', {
@@ -102,6 +106,14 @@ const structuredData = {
     </script>
   ) : (
     <p class="emission-meta">Émission bientôt disponible à l'écoute.</p>
+  )}
+
+  {transcription && (
+    <p class="emission-transcription">
+      <a href={withBase(`/emissions/${emission.slug}/transcription/`)}>
+        Lire la transcription de l'émission {emission.data.number}
+      </a>
+    </p>
   )}
 
   {emission.data.number && youtubeId && (

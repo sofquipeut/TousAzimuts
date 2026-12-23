@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const transcriptions = await getCollection('transcriptions');
+  return transcriptions.map((t) => ({
+    params: { slug: `emission-${t.data.number}` },
+    props: { transcription: t },
+  }));
+}
+
+const { transcription } = Astro.props;
+const { Content, headings } = await transcription.render();
+const numero = transcription.data.number;
+const sommaire = headings.filter((h) => h.depth === 2);
+
+const toutes = (await getCollection('transcriptions')).sort((a, b) => a.data.number - b.data.number);
+const rang = toutes.findIndex((t) => t.data.number === numero);
+const precedente = rang > 0 ? toutes[rang - 1] : undefined;
+const suivante = rang < toutes.length - 1 ? toutes[rang + 1] : undefined;
+
+const description = `Transcription intégrale de l'émission ${numero} de Tous Azimuts, rubrique par rubrique, avec les timecodes.`;
+const statutTextes = {
+  relecture: 'Relecture en cours : les passages marqués [à vérifier] restent à contrôler à l’écoute avant publication.',
+  relue: 'Transcription relue.',
+  'validée': 'Transcription relue et validée.',
+};
+const statutTexte = statutTextes[transcription.data.statut] ?? '';
+---
+
+<Base title={`Transcription de l'émission ${numero}`} description={description}>
+  <p><a href={withBase(`/emissions/emission-${numero}/`)}>← Retour à l'émission {numero} et à son lecteur</a></p>
+
+  <article data-pagefind-body data-pagefind-filter="rubrique:les transcriptions">
+    <h1>Transcription de l'émission {numero}</h1>
+
+    <p class="emission-meta">
+      Durée : {transcription.data.duree}. {statutTexte}
+    </p>
+
+    <nav class="transcription-sommaire" aria-labelledby="titre-sommaire">
+      <h2 id="titre-sommaire">Sommaire de la transcription</h2>
+      <ul>
+        {sommaire.map((h) => (
+          <li><a href={`#${h.slug}`}>{h.text}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="transcription-corps">
+      <Content />
+    </div>
+  </article>
+
+  <nav class="transcription-navigation" aria-label="Autres transcriptions">
+    <ul>
+      {precedente && (
+        <li><a href={withBase(`/emissions/emission-${precedente.data.number}/transcription/`)}>← Transcription de l'émission {precedente.data.number}</a></li>
+      )}
+      {suivante && (
+        <li><a href={withBase(`/emissions/emission-${suivante.data.number}/transcription/`)}>Transcription de l'émission {suivante.data.number} →</a></li>
+      )}
+      <li><a href={withBase(`/emissions/emission-${numero}/`)}>Écouter l'émission {numero}</a></li>
+    </ul>
+  </nav>
+</Base>
+
+<style>
+  .transcription-sommaire ul {
+    padding-left: 1.2rem;
+  }
+  .transcription-sommaire li {
+    margin: 0.25rem 0;
+  }
+  .transcription-corps :global(h2) {
+    margin-top: 2rem;
+    padding-top: 0.4rem;
+    border-top: 3px solid var(--color-accent);
+  }
+  .transcription-corps :global(p) {
+    margin: 0 0 0.9rem;
+    line-height: 1.6;
+  }
+  .transcription-navigation ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 2rem;
+  }
+  .transcription-navigation li {
+    margin: 0.4rem 0;
+  }
+</style>
