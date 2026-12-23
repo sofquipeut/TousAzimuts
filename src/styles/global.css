@@ -1271,7 +1271,7 @@ iframe {
 }
 
 /* --- Transcriptions : boutons et liens (décembre 2026) ---------------------------- */
-/* Sous le lecteur d'une émission, le bouton YouTube puis le bouton transcription,
+/* Sous le lecteur d'une émission : bouton Transcription puis bouton YouTube,
    l'un sous l'autre, comme sur le bloc « dernière émission » de l'accueil. */
 .emission-actions {
   display: flex;

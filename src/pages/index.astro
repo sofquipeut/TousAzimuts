@@ -80,6 +80,11 @@ const structuredData = {
         <p class="emission-card__date">Publiée le {derniereDate}</p>
         <p>{derniere.data.excerpt}</p>
         <p class="derniere-emission__actions">
+          {derniereATranscription && (
+            <a class="button bouton-transcription" href={withBase(`/emissions/${derniere.slug}/transcription/`)} aria-label={`Lire la transcription : ${derniere.data.title}`}>
+              Transcription
+            </a>
+          )}
           {derniereYoutubeId ? (
             <a
               class="bouton-youtube"
@@ -89,11 +94,6 @@ const structuredData = {
             >Écouter sur YouTube</a>
           ) : (
             <a class="button" href={withBase(`/emissions/${derniere.slug}/`)}>Écouter l'émission</a>
-          )}
-          {derniereATranscription && (
-            <a class="button bouton-transcription" href={withBase(`/emissions/${derniere.slug}/transcription/`)} aria-label={`Lire la transcription : ${derniere.data.title}`}>
-              Transcription
-            </a>
           )}
         </p>
       </article>

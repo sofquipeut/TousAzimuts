@@ -110,14 +110,6 @@ const structuredData = {
 
   {(transcription || (emission.data.number && youtubeId)) && (
     <div class="emission-actions">
-      {emission.data.number && youtubeId && (
-        <a
-          class="bouton-youtube"
-          href={`https://www.youtube.com/watch?v=${youtubeId}`}
-          target="_blank"
-          rel="noopener"
-        >{`Écouter l'émission ${emission.data.number} sur YouTube`}</a>
-      )}
       {transcription && (
         <a
           class="button bouton-transcription"
@@ -126,6 +118,14 @@ const structuredData = {
         >
           Transcription
         </a>
+      )}
+      {emission.data.number && youtubeId && (
+        <a
+          class="bouton-youtube"
+          href={`https://www.youtube.com/watch?v=${youtubeId}`}
+          target="_blank"
+          rel="noopener"
+        >{`Écouter l'émission ${emission.data.number} sur YouTube`}</a>
       )}
     </div>
   )}
