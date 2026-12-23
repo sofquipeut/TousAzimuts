@@ -1271,15 +1271,22 @@ iframe {
 }
 
 /* --- Transcriptions : boutons et liens (décembre 2026) ---------------------------- */
-/* Sous le lecteur d'une émission, les boutons YouTube et transcription sont côte à
-   côte et passent à la ligne sur petit écran. Le bouton transcription réutilise
-   .button (bleu de la marque), comme les autres boutons principaux du site. */
+/* Sous le lecteur d'une émission, le bouton transcription est au-dessus du bouton
+   YouTube, comme sur le bloc « dernière émission » de l'accueil. Le bouton
+   transcription réutilise .button (bleu de la marque). */
 .emission-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0.25rem;
   margin: 1.5rem 0 0.75rem;
+}
+
+.derniere-emission__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
 }
 
 .emission-actions .bouton-youtube,
