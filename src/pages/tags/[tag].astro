@@ -35,7 +35,7 @@ const numerosTranscriptions = await getNumerosTranscriptions();
         <p>{emission.data.excerpt}</p>
         {emission.data.number != null && numerosTranscriptions.has(emission.data.number) && (
           <p class="emission-card__transcription">
-            <a href={withBase(`/emissions/${emission.slug}/transcription/`)} aria-label={`Lire la transcription : ${emission.data.title}`}>Transcription</a>
+            <a class="button bouton-transcription" href={withBase(`/emissions/${emission.slug}/transcription/`)} aria-label={`Lire la transcription : ${emission.data.title}`}>Transcription</a>
           </p>
         )}
       </li>

@@ -23,7 +23,7 @@ const formattedDate = pubDate.toLocaleDateString('fr-FR', {
   <p>{excerpt}</p>
   {hasTranscription && (
     <p class="emission-card__transcription">
-      <a href={withBase(`/emissions/${slug}/transcription/`)} aria-label={`Lire la transcription : ${title}`}>Transcription</a>
+      <a class="button bouton-transcription" href={withBase(`/emissions/${slug}/transcription/`)} aria-label={`Lire la transcription : ${title}`}>Transcription</a>
     </p>
   )}
 </article>

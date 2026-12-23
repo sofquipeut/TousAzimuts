@@ -1294,8 +1294,14 @@ iframe {
   margin: 0.25em 0.25em 0.25em 0;
 }
 
-/* Lien « Lire la transcription » dans les cartes des listes d'émissions. */
+/* Bouton « Transcription » dans les cartes des listes d'émissions : même bleu que
+   les autres boutons, en plus petit pour ne pas écraser le résumé. */
 .emission-card__transcription {
-  margin: 0.5rem 0 0;
-  font-weight: 600;
+  margin: 0.6rem 0 0;
+}
+
+.emission-card__transcription .button {
+  font-size: 0.95rem;
+  padding: 0.45em 1em;
+  margin: 0.25em 0 0;
 }
