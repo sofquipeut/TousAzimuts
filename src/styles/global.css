@@ -1269,3 +1269,26 @@ iframe {
   font-weight: 700;
   font-size: 1.15em;
 }
+
+/* --- Transcriptions : boutons et liens (décembre 2026) ---------------------------- */
+/* Sous le lecteur d'une émission, les boutons YouTube et transcription sont côte à
+   côte et passent à la ligne sur petit écran. Le bouton transcription réutilise
+   .button (bleu de la marque), comme les autres boutons principaux du site. */
+.emission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.emission-actions .bouton-youtube,
+.emission-actions .button {
+  margin: 0.25em 0.25em 0.25em 0;
+}
+
+/* Lien « Lire la transcription » dans les cartes des listes d'émissions. */
+.emission-card__transcription {
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}

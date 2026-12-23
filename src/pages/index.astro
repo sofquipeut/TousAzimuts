@@ -7,6 +7,7 @@ import { formatYears } from '../lib/dates';
 import JourneeDuJour from '../components/JourneeDuJour.astro';
 import youtubeVideos from '../data/youtube-videos.json';
 import musiques from '../data/musiques.json';
+import { getNumerosTranscriptions } from '../lib/transcriptions';
 
 // Encadré « journée du jour » : passer à true pour l'afficher sur l'accueil.
 const AFFICHER_JOURNEE_DU_JOUR = true;
@@ -32,6 +33,12 @@ const derniereYoutubeId =
   derniere?.data.number != null
     ? (youtubeVideos as Record<string, string>)[String(derniere.data.number)]
     : undefined;
+
+// Transcription de la dernière émission, seulement si elle existe : le bouton ne
+// s'affiche pas sur l'accueil tant que le dernier numéro n'a pas de transcription.
+const numerosTranscriptions = await getNumerosTranscriptions();
+const derniereATranscription =
+  derniere?.data.number != null && numerosTranscriptions.has(derniere.data.number);
 
 // Pauses musicales de la dernière émission, à la même source que la page dédiée :
 // musiques.json, une entrée par morceau, avec son lien YouTube quand il existe.
@@ -82,6 +89,11 @@ const structuredData = {
             >Écouter sur YouTube</a>
           ) : (
             <a class="button" href={withBase(`/emissions/${derniere.slug}/`)}>Écouter l'émission</a>
+          )}
+          {derniereATranscription && (
+            <a class="button bouton-transcription" href={withBase(`/emissions/${derniere.slug}/transcription/`)} aria-label={`Lire la transcription : ${derniere.data.title}`}>
+              Transcription
+            </a>
           )}
         </p>
       </article>

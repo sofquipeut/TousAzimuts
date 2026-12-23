@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import EmissionCard from '../components/EmissionCard.astro';
 import { withBase } from '../lib/url';
 import { formatYears } from '../lib/dates';
+import { getNumerosTranscriptions } from '../lib/transcriptions';
 
 export async function getStaticPaths() {
   const saisons = await getCollection('saisons');
@@ -16,6 +17,7 @@ const allEmissions = await getCollection(
   (e) => !e.data.draft && e.data.season.slug === saison.slug
 );
 const emissions = allEmissions.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const numerosTranscriptions = await getNumerosTranscriptions();
 ---
 
 <Base title={`Saison ${saison.data.number} (${formatYears(saison.data.years)})`}>
@@ -46,7 +48,7 @@ const emissions = allEmissions.sort((a, b) => b.data.pubDate.valueOf() - a.data.
       )}
       <div class="emission-list" id="liste-emissions">
         {emissions.map((e) => (
-          <EmissionCard slug={e.slug} title={e.data.title} pubDate={e.data.pubDate} excerpt={e.data.excerpt} />
+          <EmissionCard slug={e.slug} title={e.data.title} pubDate={e.data.pubDate} excerpt={e.data.excerpt} hasTranscription={e.data.number != null && numerosTranscriptions.has(e.data.number)} />
         ))}
       </div>
     </>

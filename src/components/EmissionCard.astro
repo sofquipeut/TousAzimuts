@@ -6,9 +6,10 @@ interface Props {
   title: string;
   pubDate: Date;
   excerpt: string;
+  hasTranscription?: boolean;
 }
 
-const { slug, title, pubDate, excerpt } = Astro.props;
+const { slug, title, pubDate, excerpt, hasTranscription = false } = Astro.props;
 const formattedDate = pubDate.toLocaleDateString('fr-FR', {
   day: 'numeric',
   month: 'long',
@@ -20,4 +21,9 @@ const formattedDate = pubDate.toLocaleDateString('fr-FR', {
   <h3><a href={withBase(`/emissions/${slug}/`)}>{title}</a></h3>
   <p class="emission-card__date">{formattedDate}</p>
   <p>{excerpt}</p>
+  {hasTranscription && (
+    <p class="emission-card__transcription">
+      <a href={withBase(`/emissions/${slug}/transcription/`)} aria-label={`Lire la transcription : ${title}`}>Transcription</a>
+    </p>
+  )}
 </article>
